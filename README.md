@@ -1,4 +1,10 @@
+
+
 # Vault Wrapped 🎁
+
+<img width="1536" height="996" alt="recap-01-summary" src="https://github.com/user-attachments/assets/d375d92a-282a-4afd-ac1e-3c6d4a65611c" />
+
+
 
 **Your year in notes, wrapped.** Vault Wrapped turns your Obsidian into a colourful year-in-review. Share it as a PDF or screenshot.
 
@@ -45,6 +51,11 @@ A new note, `Wrapped/Wrapped 2026.md`, made of pastel colored cards:
 | 💡 **Takeaways** | Unfinished thoughts, forgotten treasures, topics without a home, abandoned tags, your writing slot |
 | 📈 **Compared to last year** | Notes, words, links and tags vs. the year before, as paired bars |
 
+<img width="1536" height="586" alt="recap-02-what-you-wrote" src="https://github.com/user-attachments/assets/fec9be55-7111-435c-8303-4fcde32df91e" />
+
+<img width="1536" height="634" alt="recap-03-knowledge-graph" src="https://github.com/user-attachments/assets/ecc63a1b-1234-4e11-af54-ba74ac07c5f1" />
+
+
 Every note name in the text is a clickable link, so you can jump straight from your recap to the note it talks about.
 
 ## Why Vault Wrapped
@@ -53,6 +64,10 @@ Every note name in the text is a clickable link, so you can jump straight from y
 - **Back to your notes.** Your first page, biggest day or longest streak all link to actual notes, so the recap leads you back into your own writing.
 - **Only the folders you pick.** Build your recap from selected folders instead of the whole vault. You can exclude attachments or templates.
 - **No misleading numbers.** If sync or iCloud scrambles file dates, Vault Wrapped hides the numbers it can't trust instead of showing you something wrong.
+
+<img width="1536" height="870" alt="recap-04-topics" src="https://github.com/user-attachments/assets/81a2149d-ac5e-4c10-aad9-724391695c8d" />
+
+<img width="1536" height="724" alt="recap-06-year-in-notes" src="https://github.com/user-attachments/assets/3ac28c58-0d10-4742-81ea-88437dcd4132" />
 
 
 ## Takeaways: what to do next
@@ -66,6 +81,9 @@ A report is only as good as the conclusions you draw from it. So every recap inc
 | **Topics without a home** | Tags that deserve an overview note | 5+ notes share a tag, but no note is named like the tag or links to at least half of them |
 | **Abandoned tags** | Tags to keep, merge or let go | Tags used only once, plus look-alike spellings (`#book` / `#books`, one letter off) |
 | **Your writing slot** | When you write most | Most common weekday plus the busiest 3-hour window. Needs real times |
+
+<img width="1536" height="1460" alt="recap-09-takeaways" src="https://github.com/user-attachments/assets/b97a628b-926a-4fac-bcb2-d9324c8cf5c0" />
+
 
 **Did you make it?** Your takeaways are saved. Next year's recap starts the takeaways with a check of last year's goals: reached or not yet.
 
@@ -119,6 +137,14 @@ Tick **“Create a share card image”** when creating a recap and pick a format
 | 9:16 | Stories (Instagram, WhatsApp) |
 | 4:5 | Feed posts |
 | 1:1 | Square posts, chats |
+
+
+<img width="1080" height="1920" alt="scorecard-midnight-9x16" src="https://github.com/user-attachments/assets/200604db-ef23-4614-8dd9-4113f06601c7" />
+
+<img width="1080" height="1350" alt="scorecard-sage-4x5-note-lengths" src="https://github.com/user-attachments/assets/8ca1c8d4-e669-4fec-b390-4374771bf994" />
+
+
+<img width="1080" height="1080" alt="scorecard-pastel-1x1" src="https://github.com/user-attachments/assets/072e852a-8669-46bc-930d-d56fda69d606" />
 
 Palettes: Soft Pastel, Midnight, Peach, Sage. The PNG is saved in your `Wrapped` folder and shown in the recap. It shows your numbers, your top 3 tags (9:16) and a **heat map of your year**, one square per day. If your file dates look unreliable (e.g. after syncing), it shows your note lengths instead. No note names.
 
