@@ -144,8 +144,11 @@ Tick **“Create a share card image”** when creating a recap and pick a format
 
 <img width="360" height="640" alt="scorecard-midnight-9x16" src="https://github.com/user-attachments/assets/200604db-ef23-4614-8dd9-4113f06601c7" />
 
+-
+
 <img width="400" height="500" alt="scorecard-sage-4x5-note-lengths" src="https://github.com/user-attachments/assets/8ca1c8d4-e669-4fec-b390-4374771bf994" />
 
+-
 
 <img width="400" height="400" alt="scorecard-pastel-1x1" src="https://github.com/user-attachments/assets/072e852a-8669-46bc-930d-d56fda69d606" />
 
