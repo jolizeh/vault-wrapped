@@ -111,6 +111,9 @@ Daily notes are detected automatically (10 or more notes named like a date). The
 
 > **Tip:** Syncing or moving a vault can reset file creation dates. If many notes share the same creation day, the recap shows a gentle warning and how to fix it.
 
+<img width="1536" height="1262" alt="recap-05-rhythm" src="https://github.com/user-attachments/assets/4f44fc2e-fde5-4de8-9004-e2d0121f9886" />
+
+
 ## Settings
 
 | Setting | What it does | Default |
@@ -139,12 +142,12 @@ Tick **“Create a share card image”** when creating a recap and pick a format
 | 1:1 | Square posts, chats |
 
 
-<img width="1080" height="1920" alt="scorecard-midnight-9x16" src="https://github.com/user-attachments/assets/200604db-ef23-4614-8dd9-4113f06601c7" />
+<img width="360" height="640" alt="scorecard-midnight-9x16" src="https://github.com/user-attachments/assets/200604db-ef23-4614-8dd9-4113f06601c7" />
 
-<img width="1080" height="1350" alt="scorecard-sage-4x5-note-lengths" src="https://github.com/user-attachments/assets/8ca1c8d4-e669-4fec-b390-4374771bf994" />
+<img width="400" height="500" alt="scorecard-sage-4x5-note-lengths" src="https://github.com/user-attachments/assets/8ca1c8d4-e669-4fec-b390-4374771bf994" />
 
 
-<img width="1080" height="1080" alt="scorecard-pastel-1x1" src="https://github.com/user-attachments/assets/072e852a-8669-46bc-930d-d56fda69d606" />
+<img width="400" height="400" alt="scorecard-pastel-1x1" src="https://github.com/user-attachments/assets/072e852a-8669-46bc-930d-d56fda69d606" />
 
 Palettes: Soft Pastel, Midnight, Peach, Sage. The PNG is saved in your `Wrapped` folder and shown in the recap. It shows your numbers, your top 3 tags (9:16) and a **heat map of your year**, one square per day. If your file dates look unreliable (e.g. after syncing), it shows your note lengths instead. No note names.
 
