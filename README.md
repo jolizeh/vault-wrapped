@@ -14,7 +14,7 @@ Most year-in-review tools for Obsidian are dashboards. Vault wrapped creates a s
 
 **Dark mode available**
 
-<img width="740" height="475" alt="Bildschirmfoto 2026-12-12 um 01 42 13" src="https://github.com/user-attachments/assets/6304006e-72cf-4564-88f0-4e9b4093d2f4" />
+<img width="1536" height="996" alt="Bildschirmfoto 2026-12-12 um 01 42 13" src="https://github.com/user-attachments/assets/6304006e-72cf-4564-88f0-4e9b4093d2f4" />
 
 
 ---
