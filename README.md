@@ -21,14 +21,15 @@ Most year-in-review tools for Obsidian are dashboards. Vault wrapped creates a s
 
 ## Table of contents
 
-- [What you get](#what-you-get)
 - [Why Vault Wrapped](#why-vault-wrapped)
+- [What you get](#what-you-get)
 - [Takeaways: what to do next](#takeaways-what-to-do-next)
+- [Share card (optional)](#share-card-optional)
+- Developer mode (optional)
 - [How to use](#how-to-use)
 - [Daily notes or not? Both work](#daily-notes-or-not-both-work)
-- [Settings](#settings)
-- [Share card (optional)](#share-card-optional)
 - [Keep your graph clean](#keep-your-graph-clean)
+- [Settings](#settings)
 - [How things are counted](#how-things-are-counted)
 - [Privacy](#privacy)
 - [FAQ](#faq)
