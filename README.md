@@ -29,7 +29,6 @@ Most year-in-review tools for Obsidian are dashboards. Vault wrapped creates a s
 - [Settings](#settings)
 - [Share card (optional)](#share-card-optional)
 - [Keep your graph clean](#keep-your-graph-clean)
-- [Sharing as PDF](#sharing-as-pdf)
 - [How things are counted](#how-things-are-counted)
 - [Privacy](#privacy)
 - [FAQ](#faq)
@@ -135,6 +134,7 @@ Daily notes are detected automatically (10 or more notes named like a date). The
 | Open after creating | Opens the recap right away | on |
 | Show recap in graph view | Normal links (on) or graph-neutral links (off) | off |
 | Share card | Create a share image, with format and palette | off |
+| Color scheme | Iterate between light and dark mode | System settings |
 
 ## Share card (optional)
 
