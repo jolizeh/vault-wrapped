@@ -12,6 +12,8 @@ Works **100 % offline**. No AI, no account, no tracking, no other plugins requir
 
 Most year-in-review tools for Obsidian are dashboards. Vault wrapped creates a scrollable recap with clickable links instead. If you want to share your year, you can opt in to a share card in story or square format with a palette you choose (does not contain note titles). And because iCloud and sync tools can scramble file dates, Vault Wrapped hides numbers it can't trust instead of showing you something misleading.
 
+**Dark mode available**
+
 ---
 
 ## Table of contents
