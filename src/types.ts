@@ -17,6 +17,8 @@ export interface WrappedSettings {
 	showInGraph: boolean;
 	shareRatio: "9:16" | "4:5" | "1:1";
 	sharePalette: "pastel" | "midnight" | "peach" | "sage";
+	/** recap colours in Obsidian: follow the app theme, or force light/dark */
+	recapTheme: "auto" | "light" | "dark";
 	/** saved takeaway goals, key = `${year}|${scope}` (see goals.ts) */
 	goals: Record<string, import("./goals").Goals>;
 }
@@ -36,6 +38,7 @@ export const DEFAULT_SETTINGS: WrappedSettings = {
 	showInGraph: false,
 	shareRatio: "9:16",
 	sharePalette: "pastel",
+	recapTheme: "auto",
 	goals: {},
 };
 

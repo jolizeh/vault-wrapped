@@ -1,6 +1,6 @@
 {
   "name": "vault-wrapped",
-  "version": "0.1.1",
+  "version": "0.1.4",
   "description": "Your year in notes for Obsidian",
   "main": "index.js",
   "scripts": {

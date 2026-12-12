@@ -38,6 +38,18 @@ export default class WrappedPlugin extends Plugin {
 		this.addCommand({ id: "create-recap", name: this.t.ui.cmdCreate, callback: () => new WrappedModal(this.app, this).open() });
 		this.addCommand({ id: "export-recap-pdf", name: this.t.ui.cmdPdf, callback: () => this.exportPdf() });
 		this.addSettingTab(new WrappedSettingTab(this.app, this));
+		this.applyTheme();
+	}
+
+	onunload() {
+		document.body.classList.remove("ow-force-light", "ow-force-dark");
+	}
+
+	/** Optional override of the recap colours; "auto" follows body.theme-dark (see styles.css). */
+	applyTheme() {
+		const m = this.settings.recapTheme;
+		document.body.classList.toggle("ow-force-light", m === "light");
+		document.body.classList.toggle("ow-force-dark", m === "dark");
 	}
 
 	async loadSettings() {
@@ -456,6 +468,22 @@ class WrappedSettingTab extends PluginSettingTab {
 				desc: u.sGraphDesc,
 				render: (row: Setting) => {
 					row.addToggle((x) => x.setValue(s.showInGraph).onChange(async (v) => ((s.showInGraph = v), await save())));
+				},
+			},
+			{
+				name: u.sTheme,
+				desc: u.sThemeDesc,
+				render: (row: Setting) => {
+					row.addDropdown((d) =>
+						d
+							.addOptions({ auto: u.thAuto, light: u.thLight, dark: u.thDark })
+							.setValue(s.recapTheme)
+							.onChange(async (v) => {
+								s.recapTheme = v as WrappedSettings["recapTheme"];
+								p.applyTheme();
+								await save();
+							}),
+					);
 				},
 			},
 			{
