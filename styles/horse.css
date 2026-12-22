@@ -1,0 +1,159 @@
+/* ==========================================================
+   Design "Red horse" (cssclasses: obsidian-wrapped, ow-horse)
+   Page stays plain (Obsidian's own background, light or dark); all colour sits in the cards.
+   Source notation, resolved by esbuild.config.mjs:
+     &            the recap, with enough weight to win over base.css and app themes
+     %pink        the callout "wrapped-pink"
+     asset(name)  file from assets/ as data URL
+   ========================================================== */
+@font-face { font-family: "OW Text"; src: asset(font-text.woff2) format("woff2"); font-weight: 400 800; }
+@font-face { font-family: "OW Title"; src: asset(font-title.woff2) format("woff2"); }
+@font-face { font-family: "OW Number"; src: asset(font-number.woff2) format("woff2"); }
+@font-face { font-family: "OW Label"; src: asset(font-label.woff2) format("woff2"); }
+
+/* Pictures: also read by the share card (themeart.ts) */
+.ow-horse {
+	--ow-i-hero: asset(horse-hero.png);
+	--ow-i-card: asset(horse-card.png);
+	--ow-i-cloud-dark: asset(horse-cloud-dark.png);
+	--ow-i-cloud-gold: asset(horse-cloud-gold.png);
+	--ow-i-cloud-red: asset(horse-cloud-red.png);
+	--ow-i-envelope: asset(horse-envelope.png);
+	--ow-i-envelope-s: asset(horse-envelope-s.png);
+	--ow-i-knot: asset(horse-knot.png);
+	--ow-i-pony: asset(horse-pony.png);
+	--ow-i-horse: asset(horse-horse.png);
+	--ow-i-ox: asset(horse-ox.png);
+	--ow-i-tiger: asset(horse-tiger.png);
+	--ow-i-dragon: asset(horse-dragon.png);
+	--ow-i-snake: asset(horse-snake.png);
+}
+
+& {
+	--ow-title: #c4262a;
+	--font-text: "OW Text", var(--font-interface);
+	font-family: "OW Text", var(--font-interface);
+	/* numbered circles and chips */
+	--ow-peach: #ffd35a; --ow-butter: #ffd35a; --ow-sage: #ffd35a; --ow-sky: #ffd35a; --ow-lavender: #ffd35a;
+	--ow-on-pastel: #5a0c14; --ow-up-on-pastel: #5a0c14;
+	--ow-shadow: transparent;
+}
+.theme-dark:not(.ow-force-light) &, .ow-force-dark & { --ow-title: #ffc93f; }
+
+/* Three card tones: dark red, red, gold */
+& .callout[data-callout^="wrapped-"] { border: none; border-radius: 14px; padding: 20px 24px; box-shadow: none; image-rendering: pixelated; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+& %pink, & %orange, & %next, & %info, & %share {
+	--ow-ink: #ffe9d2; --ow-muted: #f0b9a4; --ow-link: #ffe9d2; --ow-head: #ffd35a; --ow-accent: #f2b233; --ow-bar: #c8262c; --ow-line: #8a1c28; --ow-prev: #a8433e; --ow-up: #ffd35a; --ow-down: #ffc9ae; --ow-card: #650f1a;
+	--ow-tone: linear-gradient(165deg, #6d0f19, #3f0610); --ow-cloud: var(--ow-i-cloud-dark); --ow-edge: #8a1c28;
+}
+& %green, & %cyan, & %thanks, & %code {
+	--ow-ink: #fff0dc; --ow-muted: #ffd2bd; --ow-link: #fff0dc; --ow-head: #ffd35a; --ow-accent: #ffd35a; --ow-bar: #ffd35a; --ow-line: #d1433f; --ow-prev: #e07a6a; --ow-up: #ffe08a; --ow-down: #ffe0d2; --ow-card: #9a1822;
+	--ow-tone: linear-gradient(165deg, #c4292a, #941920); --ow-cloud: var(--ow-i-cloud-red); --ow-edge: #d1433f;
+}
+& %yellow, & %blue, & %goals {
+	--ow-ink: #3d0a0e; --ow-muted: #6b2412; --ow-link: #3d0a0e; --ow-head: #8f111b; --ow-accent: #a3131f; --ow-bar: #a3131f; --ow-line: #d18f1d; --ow-prev: #c98a20; --ow-up: #7a0f18; --ow-down: #6b2412; --ow-card: #f8d98a;
+	--ow-tone: linear-gradient(165deg, #f7c24c, #e59a2e); --ow-cloud: var(--ow-i-cloud-gold); --ow-edge: #d18f1d;
+}
+& %pink, & %yellow, & %green, & %orange, & %code, & %blue, & %cyan, & %goals, & %next, & %thanks {
+	position: relative; padding-bottom: 64px; border: 1px solid var(--ow-edge);
+	background: var(--ow-cloud) right bottom / 360px 68px no-repeat, var(--ow-tone);
+}
+/* red knot in the corner */
+& %pink::after, & %yellow::after, & %green::after, & %orange::after, & %code::after, & %blue::after, & %cyan::after, & %goals::after, & %next::after, & %thanks::after {
+	content: ""; position: absolute; right: 20px; top: 0; width: 33px; height: 50px; background: var(--ow-i-knot) top / 33px 50px no-repeat; image-rendering: pixelated; pointer-events: none;
+}
+& .callout[data-callout^="wrapped-"] > .callout-title { font-family: "OW Title", var(--font-interface); font-weight: 400; font-size: 30px; line-height: 1.05; letter-spacing: 0.01em; padding-right: 44px; }
+& .callout[data-callout^="wrapped-"] > .callout-title .callout-title-inner { color: var(--ow-head); font-weight: 400; }
+& .callout[data-callout^="wrapped-"] .callout-content { color: var(--ow-ink); --code-background: #00000040; --code-normal: var(--ow-ink); }
+& .callout[data-callout^="wrapped-"] a.internal-link, & .callout[data-callout^="wrapped-"] a.external-link { color: var(--ow-link); border-bottom: 2px solid currentColor; background-image: none; padding-right: 0; }
+& .callout[data-callout^="wrapped-"] a.tag { background: #ffd35a; color: #5a0c14; font-weight: 700; }
+& %yellow a.tag, & %goals a.tag, & %blue a.tag { background: #8f111b; color: #ffe9d2; }
+
+/* Banner: horse in front of the sun */
+& %hero {
+	--ow-ink: #fff3d6; --ow-head: #ffe3a8;
+	border: 3px solid #f2b233; padding: 24px 30px; min-height: 268px; aspect-ratio: 696 / 268; box-sizing: border-box;
+	background: #b3202a var(--ow-i-hero) right center / cover no-repeat;
+}
+& %hero > .callout-title { font-size: 21px; letter-spacing: 0.08em; padding-right: 0; }
+& %hero > .callout-title .callout-title-inner { color: var(--ow-head); }
+& %hero h1 { font-family: "OW Title", var(--font-interface); font-weight: 400; font-size: 128px; line-height: 0.95; letter-spacing: 0; margin: 14px 0 18px; color: #ffd35a; text-shadow: 3px 4px 0 #6d0f19; }
+& %hero p { max-width: 300px; margin: 0; font-size: 17px; line-height: 1.35; }
+
+/* Numbers: red envelopes with a coin seal */
+& %stats { padding: 0; background: transparent; }
+& %stats ul { gap: 12px 14px; }
+& %stats li {
+	--ow-muted: #fff0b5; min-height: 126px; box-sizing: border-box; padding: 47px 10px 12px; border: none; border-radius: 0; text-align: center;
+	background: var(--ow-i-envelope) center / 100% 100% no-repeat; image-rendering: pixelated;
+	font-family: "OW Label", var(--font-interface); font-size: 16px; line-height: 1; text-transform: uppercase; color: #fff0b5;
+	-webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+& %stats li strong { font-family: "OW Number", monospace; font-weight: 400; font-size: 32px; line-height: 1; letter-spacing: 0; color: #ffd35a; text-shadow: 3px 3px 0 #2a0509; margin-bottom: 9px; }
+
+/* Months: a pony pulls every bar */
+& %orange td { padding: 5px 6px; font-weight: 600; color: var(--ow-ink); }
+& %orange td:nth-child(2) { font-family: "OW Block", monospace; font-weight: 400; font-size: 22px; line-height: 14px; letter-spacing: -0.02em; white-space: nowrap; overflow: visible; text-overflow: clip; color: #c8262c; border-bottom: 1px dashed #8a1c28; }
+& %orange td:nth-child(2)::after { content: ""; display: inline-block; width: 47px; height: 45px; margin: -22px 0 -10px -10px; background: var(--ow-i-pony) 0 / 47px 45px no-repeat; image-rendering: pixelated; vertical-align: middle; }
+& %orange tr:has(.ow-max) td { color: #ffc93f; }
+& %orange tr:has(.ow-max) td:nth-child(2) { color: #f2b233; }
+
+/* Year in notes: four small cards with clouds */
+& %moments { padding: 0; background: transparent; }
+& %moments > .callout-title { padding: 0 0 8px; }
+& %moments > .callout-title .callout-title-inner { color: var(--ow-title); }
+& %moments li {
+	--ow-ink: #fff0dc; --ow-muted: #ffd2bd; --ow-link: #fff0dc; --ow-fold: #ffd35a; color: var(--ow-ink);
+	border: none; border-radius: 14px; box-shadow: none; padding: 16px 18px 50px; image-rendering: pixelated;
+	background: var(--ow-i-cloud-red) right -6px bottom / 260px 49px no-repeat, linear-gradient(165deg, #c4292a, #941920);
+}
+& %moments li:nth-child(2), & %moments li:nth-child(3) {
+	--ow-ink: #3d0a0e; --ow-muted: #6b2412; --ow-link: #3d0a0e; --ow-fold: #8f111b;
+	background: var(--ow-i-cloud-gold) right -6px bottom / 260px 49px no-repeat, linear-gradient(165deg, #f7c24c, #e59a2e);
+}
+& %moments li strong { color: var(--ow-ink); }
+& %moments li::before { width: 14px; height: 14px; right: 14px; top: 14px; border-radius: 50%; background: var(--ow-fold); }
+
+/* Takeaways and thanks */
+& %next > .callout-content > %tk, & %thanks > .callout-content > %tk { border-radius: 10px; padding: 14px 18px 40px; background: var(--ow-cloud) right bottom / 216px 41px no-repeat, var(--ow-card); }
+& %tk > .callout-title { font-family: "OW Text", var(--font-interface); font-weight: 700; font-size: 17px; padding-right: 0; }
+& %tk > .callout-title .callout-title-inner { font-weight: 700; }
+
+/* Collectible card: zodiac animal */
+& %card { padding: 0; background: transparent; }
+& .ow-tc { --ow-ink: #3d0a0e; --ow-muted: #7a3a2a; --ow-accent: #b3202a; --ow-paper: #fff3dc; --ow-line: #ecd3ad; background: #f2b233; border-radius: 18px; box-shadow: none; }
+& .ow-tc-name { font-family: "OW Title", var(--font-interface); font-weight: 400; font-size: 26px; line-height: 1; letter-spacing: 0; color: #8f111b; }
+& .ow-tc-art .ow-tc-emoji { font-size: 0; height: 168px; border: none; box-shadow: none; image-rendering: pixelated; background: var(--ow-animal, var(--ow-i-horse)) center / auto 90% no-repeat, var(--ow-i-cloud-dark) right bottom / 288px 54px no-repeat, #74101a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+& .ow-tc-networker { --ow-animal: var(--ow-i-tiger); }
+& .ow-tc-deepdiver { --ow-animal: var(--ow-i-dragon); }
+& .ow-tc-curator { --ow-animal: var(--ow-i-snake); }
+& .ow-tc-journaler { --ow-animal: var(--ow-i-ox); }
+/* the code role has no animal: its emoji stays */
+& .ow-tc-code .ow-tc-emoji { font-size: 76px; background: var(--ow-i-cloud-dark) right bottom / 288px 54px no-repeat, #74101a; }
+& .ow-tc-text { font-style: normal; }
+
+/* Comparison and goals */
+& .ow-best { background: #ffd35a; color: #5a0c14; }
+& .ow-goal-yes .ow-goal-chip { background: #8f111b; color: #ffe9d2; }
+& .ow-goal-no .ow-goal-chip { background: #f8d98a; color: #6b2412; }
+& .ow-lang-track { background: #7a0f18; }
+
+/* Answers and "How this was counted" */
+& h2, & h3 { font-family: "OW Title", var(--font-interface); font-weight: 400; color: var(--ow-title); }
+& h2 { font-size: 32px; }
+& h3 { font-size: 23px; }
+& %info { padding: 14px 18px; background: linear-gradient(165deg, #6d0f19, #3f0610); color: var(--ow-ink); }
+& %info > .callout-title, & %info > .callout-title .callout-title-inner, & %info > .callout-title .callout-fold { color: #ffc93f; }
+& %info > .callout-title { padding-right: 0; justify-content: space-between; }
+& %info > .callout-content, & %info > .callout-content strong { color: var(--ow-ink); }
+
+/* Phone: picture on top, text below */
+.is-phone & %hero { padding: 210px 20px 18px; background: #8f1420 var(--ow-i-hero) right top / auto 200px no-repeat; aspect-ratio: auto; }
+.is-phone & %hero h1 { font-size: 84px; margin: 6px 0 8px; }
+.is-phone & %stats li { min-height: 96px; padding: 42px 6px 8px; font-size: 12px; }
+.is-phone & %stats li strong { font-size: 17px; margin-bottom: 6px; }
+
+.is-phone & %orange td { padding: 5px 3px; }
+.is-phone & %orange td:nth-child(2) { font-size: 14px; }
+
+@media print { & { --ow-title: #c4262a; --text-normal: #3d1216; --text-muted: #7a3a2a; background: #ffffff; } }

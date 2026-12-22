@@ -1,4 +1,4 @@
-import { Insights, NoteRecord, PersonaId, Ranked, YearStats } from "./types";
+import { Insights, NoteRecord, OtherFiles, PersonaId, Ranked, YearStats } from "./types";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 export const dayKey = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -241,7 +241,8 @@ export function computeInsights(
 	const name = (p: string) => (p.split("/").pop() ?? p).replace(/\.md$/, "").toLowerCase();
 
 	// 2 · Stubs: short notes from this year, the most-referenced first
-	const stubAll = inYear.filter((r) => !r.isDaily && r.words < 50);
+	// Notes that are mostly code are not "unfinished thoughts" (developer mode has its own takeaway for them)
+	const stubAll = inYear.filter((r) => !r.isDaily && r.words < 50 && !r.code?.blocks);
 	const stubs = stubAll
 		.map((r) => ({ path: r.path, words: r.words, backlinks: bl(r.path) }))
 		.sort((a, b) => b.backlinks - a.backlinks || a.words - b.words)
@@ -302,4 +303,21 @@ export function computeInsights(
 	}
 
 	return { stubs, stubCount: stubAll.length, treasures, noOverview: noOverview.slice(0, 2), lonelyTags, lookalikeTags, slot };
+}
+
+const IMAGE_EXT = new Set(["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "avif", "heic", "heif", "tif", "tiff"]);
+
+/** Counts non-Markdown files created in `year` (by ctime, like notes without a better date). */
+export function countOtherFiles(files: { extension: string; ctime: number }[], year: number): OtherFiles {
+	const r: OtherFiles = { total: 0, images: 0, pdfs: 0, canvas: 0, other: 0 };
+	for (const f of files) {
+		const ext = f.extension.toLowerCase();
+		if (ext === "md" || new Date(f.ctime).getFullYear() !== year) continue;
+		r.total++;
+		if (IMAGE_EXT.has(ext)) r.images++;
+		else if (ext === "pdf") r.pdfs++;
+		else if (ext === "canvas") r.canvas++;
+		else r.other++;
+	}
+	return r;
 }

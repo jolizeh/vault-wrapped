@@ -1,0 +1,444 @@
+/* ==========================================================
+   Vault Wrapped – recap styling · "Soft Pastel" (D13)
+   Applies only to notes with `cssclasses: obsidian-wrapped`.
+   ========================================================== */
+
+.obsidian-wrapped {
+	--ow-peach: #f6d6c8;
+	--ow-butter: #f3e7b8;
+	--ow-sage: #cfe3d2;
+	--ow-lavender: #dcd3f0;
+	--ow-sky: #d4e4f2;
+	--ow-paper: #ffffff;
+	--ow-card: #ffffff;
+	--ow-line: #eee8de;
+	--ow-ink: #2b2a33;
+	--ow-muted: #5e5b6b;
+	--ow-accent: #8c7bc9;
+	--ow-prev: #d9d4cc;
+	--ow-up: #2f6b45;
+	--ow-down: #a14a3b;
+	/* Card fills. Light mode: the pastels themselves. Dark mode: deep tints (see below). */
+	--ow-fill-peach: var(--ow-peach);
+	--ow-fill-butter: var(--ow-butter);
+	--ow-fill-sage: var(--ow-sage);
+	--ow-fill-lavender: var(--ow-lavender);
+	--ow-fill-sky: var(--ow-sky);
+	/* Text that sits directly on a pastel (circles, chips) stays dark in both modes */
+	--ow-on-pastel: #2b2a33;
+	--ow-up-on-pastel: #2f6b45;
+	--ow-bar: #5d8c69;
+	--ow-tag-bg: rgba(140, 123, 201, 0.14);
+	--ow-shadow: rgba(43, 42, 51, 0.12);
+	/* Links and tags (0.1.5): the accent colour chosen in Obsidian (Settings > Appearance).
+	   Fallback for old Obsidian installers: accent mixed with the text colour. */
+	--ow-user-accent: var(--color-accent, var(--interactive-accent));
+	--ow-link-on-light: color-mix(in srgb, var(--ow-user-accent) 20%, #2b2a33);
+	--ow-link-on-dark: color-mix(in srgb, var(--ow-user-accent) 40%, #f1eef7);
+	--ow-link: var(--ow-link-on-light);
+	/* Links and tags typed into the note outside the cards */
+	--link-color: var(--ow-link);
+	--link-external-color: var(--ow-link);
+	--tag-color: var(--ow-link);
+}
+/* The accent is used as it is when it is readable. If it is too light for the pastel cards
+   (or too dark for the dark cards), only its brightness is moved to the limit. The limits keep
+   at least 4.5:1 for every accent colour, on every card and on the tag background. */
+@supports (color: color(from red xyz-d65 x y z)) {
+	.obsidian-wrapped {
+		--ow-link-on-light: color(from var(--ow-user-accent) xyz-d65 calc(x * min(1, 0.108 / y)) calc(y * min(1, 0.108 / y)) calc(z * min(1, 0.108 / y)));
+		/* Dark cards: very dark accents are first lifted in their own hue (so navy stays blue), then to the limit */
+		--ow-accent-lifted: oklch(from var(--ow-user-accent) max(l, 0.6) c h);
+		--ow-link-on-dark: color(from var(--ow-accent-lifted) xyz-d65 calc(x + (0.9505 - x) * max(0, (0.31 - y) / (1 - y))) calc(y + (1 - y) * max(0, (0.31 - y) / (1 - y))) calc(z + (1.089 - z) * max(0, (0.31 - y) / (1 - y))));
+	}
+}
+
+/* Base card */
+.obsidian-wrapped .callout[data-callout^="wrapped-"] {
+	--callout-icon: none;
+	border: 1px solid var(--ow-line);
+	border-radius: 20px;
+	padding: 1.1em 1.3em;
+	margin: 0.9em 0;
+	background: var(--ow-card);
+	color: var(--ow-ink);
+	mix-blend-mode: normal;
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+	page-break-inside: avoid;
+}
+.obsidian-wrapped .callout[data-callout^="wrapped-"] .callout-icon { display: none; }
+.obsidian-wrapped .callout[data-callout^="wrapped-"] .callout-title {
+	color: var(--ow-ink);
+	font-weight: 700;
+	font-size: 1.4em;
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+}
+/* All headings and text inside the recap use the recap ink, never the theme's
+   heading colours (those were dark-on-dark / light-on-pastel in dark themes). */
+.obsidian-wrapped .callout[data-callout^="wrapped-"] .callout-title-inner,
+.obsidian-wrapped .callout[data-callout^="wrapped-"] .callout-content,
+.obsidian-wrapped .callout[data-callout^="wrapped-"] strong,
+.obsidian-wrapped .callout[data-callout^="wrapped-"] em,
+.obsidian-wrapped .callout[data-callout^="wrapped-"] h1,
+.obsidian-wrapped .callout[data-callout^="wrapped-"] h2,
+.obsidian-wrapped .callout[data-callout^="wrapped-"] h3,
+.obsidian-wrapped .callout[data-callout^="wrapped-"] h4,
+.obsidian-wrapped .callout[data-callout^="wrapped-"] h5,
+.obsidian-wrapped .callout[data-callout^="wrapped-"] h6 { color: var(--ow-ink); }
+.obsidian-wrapped .callout[data-callout^="wrapped-"] a.internal-link,
+.obsidian-wrapped .callout[data-callout^="wrapped-"] a.external-link { color: var(--ow-link); text-decoration: none; border-bottom: 2px solid var(--ow-link); }
+.obsidian-wrapped .callout[data-callout^="wrapped-"] a.tag { background: color-mix(in srgb, var(--ow-link) 14%, var(--ow-card)); color: var(--ow-link); border: none; }
+
+/* Section colours: soft fills, no borders (D20) */
+.obsidian-wrapped .callout[data-callout="wrapped-pink"]   { background: var(--ow-fill-peach); border-color: transparent; }
+.obsidian-wrapped .callout[data-callout="wrapped-yellow"] { background: var(--ow-fill-butter); border-color: transparent; }
+.obsidian-wrapped .callout[data-callout="wrapped-orange"] { background: var(--ow-fill-sage); border-color: transparent; }
+.obsidian-wrapped .callout[data-callout="wrapped-blue"]   { background: var(--ow-fill-sky); border-color: transparent; }
+.obsidian-wrapped .callout[data-callout="wrapped-purple"] { background: var(--ow-fill-lavender); border-color: transparent; text-align: center; }
+/* wrapped-green (topics) and wrapped-cyan (comparison) stay white cards */
+.obsidian-wrapped .callout[data-callout="wrapped-info"]   { background: transparent; font-size: 0.88em; color: var(--ow-muted); }
+
+/* Hero: soft striped banner */
+.obsidian-wrapped .callout[data-callout="wrapped-hero"] {
+	border: none;
+	border-radius: 24px;
+	padding: 1.5em;
+	background: linear-gradient(180deg, var(--ow-fill-peach) 0 25%, var(--ow-fill-butter) 25% 50%, var(--ow-fill-sage) 50% 75%, var(--ow-fill-lavender) 75% 100%);
+}
+.obsidian-wrapped .callout[data-callout="wrapped-hero"] .callout-title { font-size: 0.8em; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ow-muted); }
+.obsidian-wrapped .callout[data-callout="wrapped-hero"] .callout-title-inner { color: inherit; }
+.obsidian-wrapped .callout[data-callout="wrapped-hero"] h1 {
+	font-size: 5.5em;
+	line-height: 1;
+	margin: 0.05em 0;
+	font-weight: 700;
+	letter-spacing: -0.04em;
+}
+
+/* Stat tiles: 2x2 pastel grid, flush with the cards above and below.
+   Obsidian indents lists (padding/margin on ul and li); reset all of it. */
+.obsidian-wrapped .callout[data-callout="wrapped-stats"] { background: transparent; border: none; padding: 0; }
+.obsidian-wrapped .callout[data-callout="wrapped-stats"] .callout-title { display: none; }
+.obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-stats"] .callout-content { padding: 0; margin: 0; }
+.obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-stats"] ul {
+	list-style: none; padding: 0; margin: 0; padding-inline-start: 0; margin-inline-start: 0;
+	display: grid; grid-template-columns: 1fr 1fr; gap: 0.75em;
+}
+.obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-stats"] li {
+	margin: 0; margin-inline-start: 0; padding-inline-start: 1.1em;
+	position: relative; border-radius: 18px; padding: 0.8em 1.1em; color: var(--ow-muted); font-size: 0.9em;
+	background: var(--ow-card); border: 1px solid var(--ow-line);
+}
+/* Tiles: plain white with a thin line, no colour accents (D21) */
+.obsidian-wrapped .callout[data-callout="wrapped-stats"] li::before,
+.obsidian-wrapped .callout[data-callout="wrapped-stats"] li::marker { content: none; display: none; }
+.obsidian-wrapped .callout[data-callout="wrapped-stats"] li .list-bullet,
+.obsidian-wrapped .callout[data-callout="wrapped-stats"] li .list-collapse-indicator { display: none; }
+.obsidian-wrapped .callout[data-callout="wrapped-stats"] li strong { display: block; font-size: 2.1em; font-weight: 700; line-height: 1.1; color: var(--ow-ink); }
+
+/* Top-3 list: numbered pastel circles */
+.obsidian-wrapped .callout[data-callout="wrapped-green"] ol { list-style: none; padding-left: 0; counter-reset: ow; }
+.obsidian-wrapped .callout[data-callout="wrapped-green"] ol > li { counter-increment: ow; display: flex; align-items: center; gap: 0.7em; margin: 0.35em 0; }
+.obsidian-wrapped .callout[data-callout="wrapped-green"] ol > li:nth-child(2)::before { background: var(--ow-butter); }
+.obsidian-wrapped .callout[data-callout="wrapped-green"] ol > li:nth-child(3)::before { background: var(--ow-sage); }
+.obsidian-wrapped .callout[data-callout="wrapped-green"] ol > li::before {
+	content: counter(ow); flex: none; width: 1.8em; height: 1.8em; border-radius: 50%;
+	display: inline-flex; align-items: center; justify-content: center; font-weight: 600; background: var(--ow-peach); color: var(--ow-on-pastel);
+}
+
+/* Share card embed */
+.obsidian-wrapped .callout[data-callout="wrapped-share"] { background: var(--ow-card); text-align: center; }
+.obsidian-wrapped .callout[data-callout="wrapped-share"] img { border-radius: 16px; box-shadow: 0 6px 18px var(--ow-shadow); }
+
+/* Your year in four notes: index cards with a folded corner (D24) */
+.obsidian-wrapped .callout[data-callout="wrapped-moments"] { background: transparent; border: none; padding: 0; }
+.obsidian-wrapped .callout[data-callout="wrapped-moments"] .callout-title { padding: 0 0.2em 0.4em; }
+.obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-moments"] .callout-content { padding: 0; }
+.obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-moments"] ul {
+	list-style: none; padding: 0; margin: 0; padding-inline-start: 0;
+	display: grid; grid-template-columns: 1fr 1fr; gap: 0.75em;
+}
+.obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-moments"] li {
+	--ow-fold: var(--ow-peach);
+	position: relative; margin: 0; padding: 1em 1.1em 1.1em; padding-inline-start: 1.1em;
+	background: linear-gradient(225deg, transparent 18px, var(--ow-card) 18px);
+	border-radius: 14px 0 14px 14px; box-shadow: 0 1px 0 var(--ow-line), 0 4px 12px rgba(43, 42, 51, 0.06);
+	font-size: 0.92em; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.obsidian-wrapped .callout[data-callout="wrapped-moments"] li::before {
+	content: ""; position: absolute; top: 0; right: 0; width: 25px; height: 25px;
+	background: linear-gradient(45deg, var(--ow-fold) 50%, transparent 50%); border-bottom-left-radius: 6px;
+}
+.obsidian-wrapped .callout[data-callout="wrapped-moments"] li::marker { content: none; }
+.obsidian-wrapped .callout[data-callout="wrapped-moments"] li .list-bullet { display: none; }
+.obsidian-wrapped .callout[data-callout="wrapped-moments"] li strong:first-child { font-size: 1.08em; }
+.obsidian-wrapped .callout[data-callout="wrapped-moments"] li:nth-child(2) { --ow-fold: var(--ow-butter); }
+.obsidian-wrapped .callout[data-callout="wrapped-moments"] li:nth-child(3) { --ow-fold: var(--ow-sage); }
+.obsidian-wrapped .callout[data-callout="wrapped-moments"] li:nth-child(4) { --ow-fold: var(--ow-lavender); }
+.obsidian-wrapped .ow-ic-date { font-size: 0.82em; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ow-muted); }
+
+/* Takeaways: header card + one sub-card per takeaway */
+.obsidian-wrapped .callout[data-callout="wrapped-next"] { background: var(--ow-fill-sky); border-color: transparent; }
+.obsidian-wrapped .callout[data-callout="wrapped-next"] > .callout-content > .callout[data-callout="wrapped-tk"],
+.obsidian-wrapped .callout[data-callout="wrapped-thanks"] > .callout-content > .callout[data-callout="wrapped-tk"] {
+	background: var(--ow-card); border: none; border-radius: 16px; padding: 0.9em 1.1em; margin: 0.7em 0 0;
+}
+.obsidian-wrapped .callout[data-callout="wrapped-tk"] .callout-title { font-size: 1.1em; }
+.obsidian-wrapped .callout[data-callout="wrapped-tk"] ul { margin: 0.3em 0 0; }
+
+/* Closing page: gratitude & outlook */
+.obsidian-wrapped .callout[data-callout="wrapped-thanks"] { background: var(--ow-fill-peach); border-color: transparent; }
+.obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-thanks"] ol { list-style: none; padding: 0; margin: 0.4em 0; padding-inline-start: 0; counter-reset: ow; }
+.obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-thanks"] ol > li { counter-increment: ow; display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.5em; margin: 0.35em 0; margin-inline-start: 0; }
+.obsidian-wrapped .callout[data-callout="wrapped-thanks"] ol > li::marker { content: none; }
+.obsidian-wrapped .callout[data-callout="wrapped-thanks"] ol > li .list-bullet { display: none; }
+.obsidian-wrapped .callout[data-callout="wrapped-thanks"] ol > li::before {
+	content: counter(ow); flex: none; width: 1.8em; height: 1.8em; border-radius: 50%; margin-right: 0.2em;
+	display: inline-flex; align-items: center; justify-content: center; font-weight: 600; background: var(--ow-peach); color: var(--ow-on-pastel);
+	-webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.obsidian-wrapped .callout[data-callout="wrapped-thanks"] ol > li:nth-child(2)::before { background: var(--ow-butter); }
+.obsidian-wrapped .callout[data-callout="wrapped-thanks"] ol > li:nth-child(3)::before { background: var(--ow-sage); }
+.obsidian-wrapped .callout[data-callout="wrapped-thanks"] ol > li:nth-child(4)::before { background: var(--ow-sky); }
+.obsidian-wrapped .callout[data-callout="wrapped-thanks"] ol > li:nth-child(5)::before { background: var(--ow-lavender); }
+.obsidian-wrapped .ow-draft { font-style: italic; color: var(--ow-ink); }
+
+/* A ticked box is a choice here, not a finished task: no strikethrough */
+.obsidian-wrapped:not(#ow-none) { --checklist-done-decoration: none; --checklist-done-color: var(--text-normal); }
+/* Questions to fill in, at the end of the note. A question without an answer shows an empty line to write on. */
+.obsidian-wrapped .ow-fill-hint { font-size: 0.88em; color: var(--text-muted); }
+.obsidian-wrapped .el-h3:has(+ .el-h3) { padding-bottom: 2.4em; border-bottom: 1px dashed var(--ow-prev); }
+
+/* Persona: collectible card (original design, D16) */
+.obsidian-wrapped .callout[data-callout="wrapped-card"] { background: transparent; border: none; padding: 0; margin: 1.6em 0; }
+.obsidian-wrapped .callout[data-callout="wrapped-card"] .callout-title { display: none; }
+.obsidian-wrapped .ow-tc {
+	--ow-tc-art: linear-gradient(160deg, var(--ow-peach), var(--ow-lavender));
+	max-width: 340px; margin: 0 auto; padding: 12px; border-radius: 22px;
+	background: var(--ow-lavender); box-shadow: 0 6px 18px var(--ow-shadow);
+	-webkit-print-color-adjust: exact; print-color-adjust: exact; page-break-inside: avoid;
+}
+.obsidian-wrapped .ow-tc > * { background: var(--ow-paper); }
+.obsidian-wrapped .ow-tc-head { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 14px 6px; border-radius: 14px 14px 0 0; }
+.obsidian-wrapped .ow-tc-name { font-size: 1.25em; font-weight: 700; color: var(--ow-ink); }
+.obsidian-wrapped .ow-tc-lvl { font-size: 0.8em; font-weight: 700; letter-spacing: 0.06em; color: var(--ow-muted); }
+.obsidian-wrapped .ow-tc-art { padding: 0 14px; }
+.obsidian-wrapped .ow-tc-art .ow-tc-emoji {
+	display: flex; align-items: center; justify-content: center; height: 150px; font-size: 76px; line-height: 1;
+	border-radius: 12px; background: var(--ow-tc-art); border: 3px solid #fff; box-shadow: inset 0 0 0 1px var(--ow-line);
+}
+.obsidian-wrapped .ow-tc-type { padding: 8px 14px 0; font-size: 0.72em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ow-muted); text-align: center; }
+.obsidian-wrapped .ow-tc-text { padding: 6px 16px 10px; font-size: 0.9em; line-height: 1.45; font-style: italic; text-align: center; color: var(--ow-ink); }
+.obsidian-wrapped .ow-tc-stats { padding: 8px 14px 6px; border-top: 1px dashed var(--ow-line); display: grid; gap: 6px; }
+.obsidian-wrapped .ow-tc-stat { display: grid; grid-template-columns: 6.5em 1fr 3em; align-items: center; gap: 8px; font-size: 0.8em; color: var(--ow-muted); }
+.obsidian-wrapped .ow-tc-stat b { text-align: right; color: var(--ow-ink); }
+.obsidian-wrapped .ow-tc-meter { height: 7px; border-radius: 99px; background: var(--ow-line); overflow: hidden; }
+.obsidian-wrapped .ow-tc-meter i { display: block; height: 100%; border-radius: 99px; background: var(--ow-accent); }
+.obsidian-wrapped .ow-tc-foot { display: flex; justify-content: space-between; padding: 6px 14px 10px; border-radius: 0 0 14px 14px; font-size: 0.7em; letter-spacing: 0.06em; color: var(--ow-muted); }
+/* art colours per type */
+.obsidian-wrapped .ow-tc-journaler  { --ow-tc-art: linear-gradient(160deg, var(--ow-butter), var(--ow-peach)); background: var(--ow-butter); }
+.obsidian-wrapped .ow-tc-nightowl   { --ow-tc-art: linear-gradient(160deg, #c9c3e6, #9d93c9); }
+.obsidian-wrapped .ow-tc-earlybird  { --ow-tc-art: linear-gradient(160deg, var(--ow-butter), var(--ow-sky)); background: var(--ow-sky); }
+.obsidian-wrapped .ow-tc-networker  { --ow-tc-art: linear-gradient(160deg, var(--ow-peach), var(--ow-butter)); background: var(--ow-peach); }
+.obsidian-wrapped .ow-tc-deepdiver  { --ow-tc-art: linear-gradient(160deg, var(--ow-sky), #a9c4e0); background: var(--ow-sky); }
+.obsidian-wrapped .ow-tc-gardener   { --ow-tc-art: linear-gradient(160deg, var(--ow-sage), var(--ow-butter)); background: var(--ow-sage); }
+.obsidian-wrapped .ow-tc-curator    { --ow-tc-art: linear-gradient(160deg, var(--ow-lavender), var(--ow-peach)); }
+.obsidian-wrapped .ow-tc-collector  { --ow-tc-art: linear-gradient(160deg, var(--ow-butter), var(--ow-sage)); background: var(--ow-butter); }
+.obsidian-wrapped .ow-tc-allrounder { --ow-tc-art: linear-gradient(160deg, var(--ow-peach), var(--ow-sage), var(--ow-sky)); }
+
+/* Developer mode: code year (lavender card) and code type card */
+.obsidian-wrapped .callout[data-callout="wrapped-code"] { background: var(--ow-fill-lavender); border-color: transparent; }
+.obsidian-wrapped .ow-lang { display: grid; grid-template-columns: 7.5em 1fr 3em; gap: 0.6em; align-items: center; font-size: 0.9em; line-height: 1.7; }
+.obsidian-wrapped .ow-lang-name { font-family: var(--font-monospace); font-size: 0.92em; color: var(--ow-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.obsidian-wrapped .ow-lang-track { display: block; height: 10px; border-radius: 99px; background: color-mix(in srgb, var(--ow-card) 70%, transparent); overflow: hidden; }
+.obsidian-wrapped .ow-lang-bar { display: block; height: 100%; border-radius: 99px; background: var(--ow-accent); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.obsidian-wrapped .ow-lang-num { text-align: right; font-variant-numeric: tabular-nums; color: var(--ow-muted); }
+.obsidian-wrapped .ow-tc-row { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; align-items: stretch; }
+/* Both cards always get the same width and height; the text takes up the slack */
+.obsidian-wrapped .ow-tc-row > .ow-tc { flex: 1 1 260px; min-width: 0; margin: 0; display: flex; flex-direction: column; }
+.obsidian-wrapped .ow-tc-row .ow-tc-text { flex: 1; }
+.obsidian-wrapped .ow-tc-code .ow-tc-name { font-family: var(--font-monospace); letter-spacing: -0.02em; }
+/* Card art per role, in four colour families: interface, server, data, quality */
+.obsidian-wrapped .ow-tc-code { --ow-tc-art: linear-gradient(160deg, var(--ow-lavender), var(--ow-sky)); background: var(--ow-lavender); }
+.obsidian-wrapped .ow-tc-code.ow-tc-frontend, .obsidian-wrapped .ow-tc-code.ow-tc-mobile, .obsidian-wrapped .ow-tc-code.ow-tc-fullstack { --ow-tc-art: linear-gradient(160deg, var(--ow-butter), var(--ow-peach)); background: var(--ow-peach); }
+.obsidian-wrapped .ow-tc-code.ow-tc-backend, .obsidian-wrapped .ow-tc-code.ow-tc-devops, .obsidian-wrapped .ow-tc-code.ow-tc-systems { --ow-tc-art: linear-gradient(160deg, var(--ow-sky), var(--ow-sage)); background: var(--ow-sky); }
+.obsidian-wrapped .ow-tc-code.ow-tc-data, .obsidian-wrapped .ow-tc-code.ow-tc-ml { --ow-tc-art: linear-gradient(160deg, var(--ow-sage), var(--ow-butter)); background: var(--ow-sage); }
+
+/* Last year's goals */
+.obsidian-wrapped .callout[data-callout="wrapped-goals"] { background: var(--ow-card); }
+.obsidian-wrapped .ow-goal { display: flex; gap: 0.8em; align-items: flex-start; margin: 0.2em 0; }
+.obsidian-wrapped .ow-goal-chip { flex: none; min-width: 6.5em; text-align: center; font-size: 0.78em; font-weight: 600; padding: 0.25em 0.6em; border-radius: 99px; }
+.obsidian-wrapped .ow-goal-yes .ow-goal-chip { background: var(--ow-sage); color: var(--ow-up-on-pastel); }
+.obsidian-wrapped .ow-goal-no .ow-goal-chip { background: var(--ow-line); color: var(--ow-muted); }
+.obsidian-wrapped .ow-goal-detail { font-size: 0.85em; color: var(--ow-muted); }
+
+/* Comparison: paired bars */
+.obsidian-wrapped .ow-legend { font-size: 0.8em; color: var(--ow-muted); text-align: right; }
+.obsidian-wrapped .ow-key { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 3px; margin-left: 0.6em; }
+.obsidian-wrapped .ow-key-prev { background: var(--ow-prev); }
+.obsidian-wrapped .ow-key-now { background: var(--ow-accent); }
+.obsidian-wrapped .ow-cmp { margin: 0.2em 0 0.6em; font-size: 0.9em; }
+.obsidian-wrapped .ow-cmp-head { display: flex; justify-content: space-between; }
+.obsidian-wrapped .ow-up { color: var(--ow-up); font-weight: 600; }
+.obsidian-wrapped .ow-down { color: var(--ow-down); font-weight: 600; }
+.obsidian-wrapped .ow-bar { border-radius: 99px; min-width: 4px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.obsidian-wrapped .ow-bar-prev { height: 6px; margin-top: 6px; background: var(--ow-prev); }
+.obsidian-wrapped .ow-bar-now { height: 10px; margin-top: 4px; background: var(--ow-accent); }
+.obsidian-wrapped .ow-cmp-nums { font-size: 0.8em; color: var(--ow-muted); margin-top: 3px; }
+
+/* Comparison over several years (0.1.5): year · bar · number per row, this year in colour */
+.obsidian-wrapped .ow-cmp-multi .ow-cmp-head { margin-bottom: 0.25em; }
+.obsidian-wrapped .ow-yr { display: grid; grid-template-columns: 2.8em 1fr 4.5em; gap: 0.6em; align-items: center; font-size: 0.85em; color: var(--ow-muted); line-height: 1.5; }
+.obsidian-wrapped .ow-yr-track { display: block; }
+.obsidian-wrapped .ow-yr .ow-bar { display: block; margin-top: 0; }
+.obsidian-wrapped .ow-yr-num { text-align: right; font-variant-numeric: tabular-nums; }
+.obsidian-wrapped .ow-yr-now { color: var(--ow-ink); font-weight: 600; }
+.obsidian-wrapped .ow-vs { font-weight: 400; font-size: 0.85em; color: var(--ow-muted); }
+.obsidian-wrapped .ow-best { display: inline-block; margin-left: 0.4em; padding: 0 0.55em; border-radius: 99px; font-size: 0.75em; font-weight: 600; background: var(--ow-tag-bg); color: var(--ow-ink); vertical-align: 0.1em; }
+
+/* Month bar table */
+.obsidian-wrapped .callout[data-callout^="wrapped-"] table { border: none; width: 100%; background: transparent; }
+.obsidian-wrapped .ow-max { font-weight: 600; }
+.obsidian-wrapped .callout[data-callout^="wrapped-"] thead { display: none; }
+.obsidian-wrapped:not(#ow-none) .callout[data-callout^="wrapped-"] td { border: none; padding: 0 0.4em; background: transparent; line-height: 1.35; }
+.obsidian-wrapped .callout[data-callout^="wrapped-"] td:nth-child(2) { width: 100%; letter-spacing: -0.12em; color: var(--ow-bar); }
+
+/* ==========================================================
+   Dark mode (0.1.4)
+   Follows Obsidian's dark theme (.theme-dark on body) unless the setting
+   "Recap colour mode" forces light or dark (body.ow-force-*).
+   Selectors carry :not(#ow-none) so no theme rule can outrank them.
+   The PDF export resets to the light look (see @media print below).
+   ========================================================== */
+.theme-dark:not(.ow-force-light) .obsidian-wrapped:not(#ow-none),
+.ow-force-dark .obsidian-wrapped:not(#ow-none) {
+	--ow-paper: #121117;
+	--ow-card: #17161d;
+	--ow-line: #2c2a35;
+	--ow-ink: #f1eef7;
+	--ow-muted: #c3bed1;
+	--ow-accent: #b6a8f0;
+	--ow-prev: #55515f;
+	--ow-up: #8fd6a6;
+	--ow-down: #f2a594;
+	--ow-bar: #a3d4ae;
+	--ow-tag-bg: rgba(182, 168, 240, 0.22);
+	--ow-shadow: rgba(0, 0, 0, 0.5);
+	--ow-link: var(--ow-link-on-dark);
+	--ow-fill-peach: #261c19;
+	--ow-fill-butter: #242015;
+	--ow-fill-sage: #172019;
+	--ow-fill-lavender: #1e1a2c;
+	--ow-fill-sky: #151e28;
+}
+/* Forced mode: the list values in the properties box would keep the app's colours */
+.ow-force-light .obsidian-wrapped:not(#ow-none),
+.ow-force-dark .obsidian-wrapped:not(#ow-none) { --metadata-input-text-color: var(--ow-ink); --metadata-label-text-color: var(--ow-muted); --pill-color: var(--ow-ink); --pill-color-hover: var(--ow-ink); --pill-color-remove: var(--ow-muted); --pill-background: var(--ow-tag-bg); --pill-background-hover: var(--ow-tag-bg); }
+
+.theme-dark:not(.ow-force-light) .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-pink"],
+.ow-force-dark .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-pink"] { --ow-tint: var(--ow-peach); }
+.theme-dark:not(.ow-force-light) .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-thanks"],
+.ow-force-dark .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-thanks"] { --ow-tint: var(--ow-peach); }
+.theme-dark:not(.ow-force-light) .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-yellow"],
+.ow-force-dark .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-yellow"] { --ow-tint: var(--ow-butter); }
+.theme-dark:not(.ow-force-light) .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-orange"],
+.ow-force-dark .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-orange"] { --ow-tint: var(--ow-sage); }
+.theme-dark:not(.ow-force-light) .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-blue"],
+.ow-force-dark .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-blue"],
+.theme-dark:not(.ow-force-light) .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-next"],
+.ow-force-dark .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-next"] { --ow-tint: var(--ow-sky); }
+.theme-dark:not(.ow-force-light) .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-purple"],
+.ow-force-dark .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-purple"],
+.theme-dark:not(.ow-force-light) .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-code"],
+.ow-force-dark .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-code"] { --ow-tint: var(--ow-lavender); }
+.theme-dark:not(.ow-force-light) .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-green"],
+.ow-force-dark .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-green"],
+.theme-dark:not(.ow-force-light) .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-cyan"],
+.ow-force-dark .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-cyan"],
+.theme-dark:not(.ow-force-light) .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-goals"],
+.ow-force-dark .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-goals"] { --ow-tint: var(--ow-accent); }
+.theme-dark:not(.ow-force-light) .obsidian-wrapped:not(#ow-none) .callout[data-callout^="wrapped-"],
+.ow-force-dark .obsidian-wrapped:not(#ow-none) .callout[data-callout^="wrapped-"] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ow-tint, transparent) 40%, transparent); }
+.theme-dark:not(.ow-force-light) .obsidian-wrapped:not(#ow-none) .callout[data-callout^="wrapped-"] > .callout-title .callout-title-inner,
+.ow-force-dark .obsidian-wrapped:not(#ow-none) .callout[data-callout^="wrapped-"] > .callout-title .callout-title-inner { color: var(--ow-tint, var(--ow-ink)); }
+/* Takeaway sub-cards and the hero keep plain light headings */
+.theme-dark:not(.ow-force-light) .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-tk"],
+.ow-force-dark .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-tk"],
+.theme-dark:not(.ow-force-light) .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-hero"],
+.ow-force-dark .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-hero"] { --ow-tint: initial; box-shadow: none; }
+.theme-dark:not(.ow-force-light) .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-hero"] > .callout-title .callout-title-inner,
+.ow-force-dark .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-hero"] > .callout-title .callout-title-inner { color: var(--ow-muted); }
+/* Collectible card: pastel frame stays, the inner card turns dark */
+.theme-dark:not(.ow-force-light) .obsidian-wrapped:not(#ow-none) .ow-tc-art .ow-tc-emoji,
+.ow-force-dark .obsidian-wrapped:not(#ow-none) .ow-tc-art .ow-tc-emoji { border-color: var(--ow-paper); }
+
+/* Sections WITHOUT their own background ("Your year in notes", "How this was counted",
+   stat tiles row, collectible card row) sit directly on the page. Their title and text
+   use Obsidian's own text colour, so they contrast with the page in every theme and mode.
+   The doubled :not(#…) gives these rules two ID weights, enough to beat the dark-mode
+   title rule above without an important flag. The print rules (also two IDs, more classes)
+   still win in PDF export. */
+.obsidian-wrapped:not(#ow-none):not(#ow-page) .callout[data-callout="wrapped-moments"] > .callout-title,
+.obsidian-wrapped:not(#ow-none):not(#ow-page) .callout[data-callout="wrapped-moments"] > .callout-title .callout-title-inner,
+.obsidian-wrapped:not(#ow-none):not(#ow-page) .callout[data-callout="wrapped-moments"] > .callout-title .callout-fold,
+.obsidian-wrapped:not(#ow-none):not(#ow-page) .callout[data-callout="wrapped-info"] > .callout-title,
+.obsidian-wrapped:not(#ow-none):not(#ow-page) .callout[data-callout="wrapped-info"] > .callout-title .callout-title-inner,
+.obsidian-wrapped:not(#ow-none):not(#ow-page) .callout[data-callout="wrapped-info"] > .callout-title .callout-fold,
+.obsidian-wrapped:not(#ow-none):not(#ow-page) .callout[data-callout="wrapped-stats"] > .callout-title,
+.obsidian-wrapped:not(#ow-none):not(#ow-page) .callout[data-callout="wrapped-stats"] > .callout-title .callout-title-inner,
+.obsidian-wrapped:not(#ow-none):not(#ow-page) .callout[data-callout="wrapped-stats"] > .callout-title .callout-fold,
+.obsidian-wrapped:not(#ow-none):not(#ow-page) .callout[data-callout="wrapped-card"] > .callout-title,
+.obsidian-wrapped:not(#ow-none):not(#ow-page) .callout[data-callout="wrapped-card"] > .callout-title .callout-title-inner,
+.obsidian-wrapped:not(#ow-none):not(#ow-page) .callout[data-callout="wrapped-card"] > .callout-title .callout-fold { color: var(--text-normal); }
+.obsidian-wrapped:not(#ow-none):not(#ow-page) .callout[data-callout="wrapped-info"],
+.obsidian-wrapped:not(#ow-none):not(#ow-page) .callout[data-callout="wrapped-info"] > .callout-content,
+.obsidian-wrapped:not(#ow-none):not(#ow-page) .callout[data-callout="wrapped-info"] > .callout-content strong { color: var(--text-muted); }
+.obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-info"] { border-color: var(--background-modifier-border); }
+
+/* Forced modes also set the page behind the recap */
+.ow-force-dark .obsidian-wrapped:not(#ow-none) {
+	--background-primary: #0f0e13;
+	--text-normal: #f1eef7; --text-muted: #c3bed1; --text-faint: #8f8a9e;
+	--background-modifier-border: #2c2a35;
+	--h1-color: #f1eef7; --h2-color: #f1eef7; --h3-color: #f1eef7; --h4-color: #f1eef7; --h5-color: #f1eef7; --h6-color: #f1eef7;
+	--inline-title-color: #f1eef7;
+	background-color: #0f0e13; color: #f1eef7;
+}
+.ow-force-light .obsidian-wrapped:not(#ow-none) {
+	--background-primary: #ffffff;
+	--text-normal: #2b2a33; --text-muted: #5e5b6b; --text-faint: #8a8697;
+	--background-modifier-border: #e4ddd2;
+	--h1-color: #2b2a33; --h2-color: #2b2a33; --h3-color: #2b2a33; --h4-color: #2b2a33; --h5-color: #2b2a33; --h6-color: #2b2a33;
+	--inline-title-color: #2b2a33;
+	background-color: #ffffff; color: #2b2a33;
+}
+
+/* PDF export: always the light pastel look */
+@media print {
+	body .obsidian-wrapped:not(#ow-none):not(#ow-print) {
+		--ow-paper: #ffffff; --ow-card: #ffffff; --ow-line: #eee8de; --ow-ink: #2b2a33; --ow-muted: #5e5b6b;
+		--ow-accent: #8c7bc9; --ow-prev: #d9d4cc; --ow-up: #2f6b45; --ow-down: #a14a3b; --ow-bar: #5d8c69;
+		--ow-tag-bg: rgba(140, 123, 201, 0.14); --ow-shadow: rgba(43, 42, 51, 0.12);
+		--ow-link: var(--ow-link-on-light);
+		--ow-fill-peach: #f6d6c8; --ow-fill-butter: #f3e7b8; --ow-fill-sage: #cfe3d2; --ow-fill-lavender: #dcd3f0; --ow-fill-sky: #d4e4f2;
+		--text-normal: #2b2a33; --text-muted: #5e5b6b;
+		background-color: #ffffff;
+	}
+	body .obsidian-wrapped:not(#ow-none):not(#ow-print) .callout[data-callout^="wrapped-"] { box-shadow: none; }
+	body .obsidian-wrapped:not(#ow-none):not(#ow-print) .callout[data-callout^="wrapped-"] > .callout-title .callout-title-inner { color: var(--ow-ink); }
+}
+
+/* Folder picker in the modal */
+.obsidian-wrapped-folders { max-height: 260px; overflow-y: auto; border: 1px solid var(--background-modifier-border); border-radius: 8px; padding: 0.4em 0.6em; margin-bottom: 0.8em; }
+.obsidian-wrapped-folder { display: block; padding: 2px 0; cursor: pointer; }
+
+/* PDF export */
+@media print {
+	.obsidian-wrapped { background: var(--ow-paper); }
+	.obsidian-wrapped .callout[data-callout="wrapped-info"] { display: none; }
+	.obsidian-wrapped .ow-fill-hint { display: none; }
+	.obsidian-wrapped .frontmatter-container, .obsidian-wrapped .metadata-container { display: none; }
+}
+.ow-art-probe { display: none; }

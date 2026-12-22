@@ -1,0 +1,137 @@
+/* ==========================================================
+   Design "Developer" (cssclasses: obsidian-wrapped, ow-developer)
+   Exactly five colours: black, dark violet, violet, neon green, white. Always dark, also in a light app.
+   Notation (&, %name, asset) as in horse.css.
+   ========================================================== */
+@font-face { font-family: "OW Mono"; src: asset(font-mono.woff2) format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "OW Terminal"; src: asset(font-terminal.woff2) format("woff2"); }
+
+.ow-developer {
+	--ow-i-desk: asset(dev-desk.png);
+	--ow-i-card: asset(dev-desk-s.png);
+	--ow-i-rain: asset(dev-rain.png);
+	--ow-i-shelf: asset(dev-shelf.png);
+	--ow-i-screen: asset(dev-screen.png);
+}
+
+& {
+	--d-black: #0b0a10; --d-dark: #241a3d; --d-violet: #9b7bff; --d-green: #5cf2a0; --d-white: #ece8f7;
+	--ow-ink: var(--d-white); --ow-muted: var(--d-violet); --ow-line: var(--d-dark); --ow-prev: #9b7bff80; --ow-card: var(--d-black); --ow-paper: var(--d-black);
+	--ow-link: var(--d-green); --ow-accent: var(--d-green); --ow-bar: var(--d-violet); --ow-up: var(--d-green); --ow-down: var(--d-violet); --ow-tag-bg: var(--d-dark); --ow-shadow: transparent;
+	--ow-peach: var(--d-green); --ow-butter: var(--d-green); --ow-sage: var(--d-green); --ow-sky: var(--d-green); --ow-lavender: var(--d-green); --ow-on-pastel: var(--d-black); --ow-up-on-pastel: var(--d-black);
+	--background-primary: var(--d-black); --background-modifier-border: var(--d-violet);
+	--text-normal: var(--d-white); --text-muted: var(--d-violet); --text-faint: var(--d-violet); --inline-title-color: var(--d-white);
+	--h1-color: var(--d-green); --h2-color: var(--d-green); --h3-color: var(--d-green);
+	--checkbox-border-color: var(--d-violet); --checkbox-color: var(--d-green); --checkbox-marker-color: var(--d-black);
+	--metadata-background: var(--d-black); --background-secondary: var(--d-dark); --background-primary-alt: var(--d-black); --setting-items-background: var(--d-black);
+	--metadata-label-text-color: var(--d-violet); --metadata-input-text-color: var(--d-white); --pill-color: var(--d-white); --pill-background: var(--d-dark); --icon-color: var(--d-violet); --metadata-label-background-hover: var(--d-dark); --metadata-property-background-hover: var(--d-dark);
+	--code-background: var(--d-dark); --code-normal: var(--d-green); --list-marker-color: var(--d-violet); --link-color: var(--d-violet); --link-external-color: var(--d-violet); --tag-color: var(--d-green);
+	--font-monospace: "OW Mono", monospace; --font-text: "OW Mono", monospace;
+	font-family: "OW Mono", monospace; font-size: 14.5px; line-height: 1.6; color: var(--d-white);
+	background: var(--d-black) var(--ow-i-rain) center top / 760px auto; image-rendering: pixelated;
+}
+
+/* Windows with a prompt as title bar */
+& .callout[data-callout^="wrapped-"] { border: 1px solid var(--d-dark); border-radius: 3px; padding: 0 0 14px; background: #0b0a10f2; box-shadow: none; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+& .callout[data-callout^="wrapped-"] > .callout-title { background: var(--d-dark); padding: 10px 18px; font-size: 15px; font-weight: 500; letter-spacing: 0; line-height: 1.4; }
+& .callout[data-callout^="wrapped-"] > .callout-title .callout-title-inner { color: var(--d-white); font-weight: 500; }
+& .callout[data-callout^="wrapped-"] > .callout-title .callout-title-inner::before { content: "~ $ "; color: var(--d-green); }
+& .callout[data-callout^="wrapped-"] > .callout-content { padding: 2px 18px; color: var(--d-white); }
+/* accents: violet windows, green for code */
+& %green, & %cyan, & %thanks { background: #241a3de6; border-color: var(--d-dark); --ow-line: #9b7bff50; --ow-tag-bg: var(--d-black); --ow-track: var(--d-black); }
+& %green > .callout-title, & %cyan > .callout-title, & %thanks > .callout-title { background: var(--d-violet); }
+& %code > .callout-title { background: var(--d-green); }
+& %green > .callout-title .callout-title-inner, & %cyan > .callout-title .callout-title-inner, & %thanks > .callout-title .callout-title-inner, & %code > .callout-title .callout-title-inner,
+& %green > .callout-title .callout-title-inner::before, & %cyan > .callout-title .callout-title-inner::before, & %thanks > .callout-title .callout-title-inner::before, & %code > .callout-title .callout-title-inner::before { color: var(--d-black); }
+& %yellow, & %blue { border-color: var(--d-violet); }
+& %code { border-color: var(--d-green); }
+
+& .callout[data-callout^="wrapped-"] strong { font-weight: 700; color: var(--d-white); }
+& .callout[data-callout^="wrapped-"] a.internal-link, & .callout[data-callout^="wrapped-"] a.external-link { color: var(--d-violet); border-bottom: 1px dotted var(--d-violet); background-image: none; padding-right: 0; }
+& .callout[data-callout^="wrapped-"] a.tag { color: var(--d-green); background: var(--ow-tag-bg); border-radius: 2px; }
+& %green ol > li::before, & %thanks ol > li::before { background: var(--d-green); color: var(--d-black); border-radius: 2px; font-size: 0.85em; }
+
+/* Banner: desk at night with the cat */
+& %hero { background: var(--d-dark); border-color: var(--d-violet); padding: 0; }
+& %hero > .callout-title { background: var(--d-black); border-bottom: 1px solid var(--d-violet); padding: 9px 16px; align-items: center; gap: 10px; text-transform: none; letter-spacing: 0; }
+& %hero > .callout-title::before { content: ""; flex: none; width: 46px; height: 11px; background: radial-gradient(circle at 5.5px 5.5px, var(--d-green) 5px, transparent 5.5px), radial-gradient(circle at 22.5px 5.5px, var(--d-violet) 5px, transparent 5.5px), radial-gradient(circle at 39.5px 5.5px, var(--d-white) 5px, transparent 5.5px); }
+& %hero > .callout-title .callout-title-inner { font-size: 13px; font-weight: 400; color: var(--d-white); }
+& %hero > .callout-title .callout-title-inner::before { content: none; }
+& %hero > .callout-content { padding: 20px 22px calc(31% + 22px); background: var(--ow-i-desk) bottom / 100% auto no-repeat; image-rendering: pixelated; }
+& %hero { padding-bottom: 0; }
+& %hero h1 { font-family: "OW Terminal", monospace; font-weight: 400; font-size: 77px; line-height: 1; letter-spacing: -0.02em; margin: 0 0 8px; color: var(--d-green); }
+& %hero h1::after { content: ""; display: inline-block; width: 28px; height: 52px; margin-left: 12px; background: var(--d-green); }
+& %hero p { margin: 0; }
+& %hero strong { color: var(--d-green); }
+
+/* Numbers */
+& %stats, & %card, & %moments { border: none; padding: 0; background: transparent; overflow: visible; }
+& %stats > .callout-content, & %card > .callout-content, & %moments > .callout-content { padding: 0; }
+& %stats ul { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+& %stats li { border: 1px solid var(--d-green); border-radius: 3px; padding: 14px 16px; background: #0b0a10f2; color: var(--d-violet); }
+& %stats li strong { font-family: "OW Terminal", monospace; font-weight: 400; font-size: 33px; line-height: 1.1; letter-spacing: -0.03em; color: var(--d-green); }
+& %stats li:nth-child(even) { border-color: var(--d-violet); }
+& %stats li:nth-child(even) strong { color: var(--d-white); }
+
+/* Months and languages */
+& %orange td { padding: 1px 6px; color: var(--d-white); }
+& %orange td:nth-child(2) { font-family: "OW Mono", monospace; font-size: 19px; line-height: 20px; letter-spacing: 0.06em; white-space: nowrap; color: var(--d-violet); }
+& %orange tr:has(.ow-max) td, & %orange tr:has(.ow-max) td:nth-child(2) { color: var(--d-green); }
+& .ow-lang-track { background: var(--d-dark); border-radius: 2px; }
+& .ow-lang-bar { background: var(--d-violet); border-radius: 2px; }
+& .ow-lang:first-child .ow-lang-bar { background: var(--d-green); }
+
+/* Year in notes */
+& %moments > .callout-title { background: transparent; padding: 0 0 8px; }
+& %moments > .callout-title .callout-title-inner { color: var(--d-white); }
+& %moments > .callout-title .callout-title-inner::before { content: none; }
+& %moments li { border: 1px solid var(--d-dark); border-radius: 3px; box-shadow: none; background: #0b0a10f2; color: var(--d-white); }
+& %moments li:nth-child(2), & %moments li:nth-child(3) { background: #241a3de6; }
+& %moments li::before { width: 7px; height: 7px; top: 16px; right: 16px; border-radius: 50%; background: var(--d-green); }
+
+/* Takeaways and thanks */
+& %next > .callout-content > %tk, & %thanks > .callout-content > %tk { border: none; border-left: 3px solid var(--d-violet); border-radius: 0; padding: 12px 14px; background: var(--d-black); }
+& %next > .callout-content > %tk:nth-child(3n + 2) { border-color: var(--d-green); background: var(--d-dark); --ow-tag-bg: var(--d-black); }
+& %tk > .callout-title { background: transparent; padding: 0; font-weight: 700; }
+& %tk > .callout-title .callout-title-inner { font-weight: 700; }
+& %tk > .callout-title .callout-title-inner::before { content: none; }
+& %tk > .callout-content { padding: 0; }
+
+/* Collectible cards */
+& .ow-tc { padding: 2px; border-radius: 4px; background: var(--d-violet); }
+& .ow-tc-code { background: var(--d-green); }
+& .ow-tc-head { border-radius: 3px 3px 0 0; }
+& .ow-tc-foot { border-radius: 0 0 3px 3px; letter-spacing: 0; }
+& .ow-tc-name { font-size: 16px; letter-spacing: -0.02em; }
+& .ow-tc-art .ow-tc-emoji { font-size: 0; height: 168px; border: none; border-radius: 3px; box-shadow: none; background: var(--ow-i-shelf) center / cover no-repeat; image-rendering: pixelated; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+& .ow-tc-code .ow-tc-emoji { background-image: var(--ow-i-screen); }
+& .ow-tc-type { letter-spacing: 0.04em; text-transform: none; font-size: 0.8em; }
+& .ow-tc-text { font-style: normal; }
+& .ow-tc-stat { grid-template-columns: 7em 1fr 3.4em; }
+& .ow-tc-meter { background: var(--d-dark); border-radius: 2px; }
+& .ow-tc-meter i { background: var(--d-green); border-radius: 2px; }
+
+/* Comparison and goals */
+& .ow-bar { border-radius: 2px; }
+& .ow-best { background: var(--d-green); color: var(--d-black); border-radius: 2px; }
+& .ow-goal-chip { border-radius: 2px; background: var(--d-dark); color: var(--d-white); }
+& .ow-goal-no .ow-goal-chip { background: var(--d-dark); color: var(--d-white); }
+& .ow-goal-yes .ow-goal-chip { background: var(--d-green); color: var(--d-black); }
+
+/* Answers and "How this was counted" */
+& h2, & h3 { font-family: "OW Mono", monospace; color: var(--d-green); }
+& h2 { font-size: 20px; font-weight: 700; }
+& h3 { font-size: 15.5px; font-weight: 500; }
+/* text outside the windows gets a black backing, so the falling characters never run through it */
+& .markdown-preview-sizer > .el-h2, & .markdown-preview-sizer > .el-h3, & .markdown-preview-sizer > .el-p, & .markdown-preview-sizer > .el-ul, & .metadata-container, & .metadata-container .metadata-content, & .metadata-container .metadata-properties, & .inline-title { background: var(--d-black); }
+& %info { padding: 0 0 2px; border-color: var(--d-violet); font-size: 0.92em; }
+& %info.is-collapsed { padding: 0; }
+& %info > .callout-title { justify-content: space-between; }
+& %info > .callout-title .callout-title-inner, & %info > .callout-title .callout-fold { color: var(--d-white); }
+& %info > .callout-content, & %info > .callout-content strong { color: var(--d-white); }
+
+.is-phone & %orange td { padding: 1px 3px; }
+.is-phone & %orange td:nth-child(2) { font-size: 14px; }
+
+/* PDF: white page, dark windows */
+@media print { & { --text-normal: #241a3d; --text-muted: #5a43b0; color: #241a3d; background: #ffffff; } & .markdown-preview-sizer > div { background: transparent; } & h2, & h3 { color: #5a43b0; } }

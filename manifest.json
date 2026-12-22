@@ -1,10 +1,10 @@
 {
 	"id": "year-wrapped",
 	"name": "Vault Wrapped",
-	"version": "0.1.4",
+	"version": "0.1.5",
 	"minAppVersion": "1.5.1",
 	"description": "Your year in notes: a colourful, shareable year-in-review of your vault with exact stats, links to your notes and a comparison with last year. Works fully offline, no AI.",
 	"author": "Joli",
 	"isDesktopOnly": false,
-	"fundingUrl": "https://ko-fi.com/joliz"
+	"fundingUrl": "https://ko-fi.com/jolizeh"
 }

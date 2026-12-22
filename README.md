@@ -1,79 +1,70 @@
-
+<p align="center"><img src="https://raw.githubusercontent.com/jolizeh/vault-wrapped/HEAD/docs/images/banner.png" alt="Four Vault Wrapped share cards: Soft Pastel, Red horse, Developer and Writing" width="100%"></p>
 
 # Vault Wrapped 🎁
 
-<img width="1536" height="996" alt="recap-01-summary" src="https://github.com/user-attachments/assets/d375d92a-282a-4afd-ac1e-3c6d4a65611c" />
+**Your year in notes, wrapped.** Vault Wrapped turns your Obsidian vault into a colourful year-in-review: exact numbers, a short story built from your own notes (with links back to them) and a comparison with earlier years. The recap is a normal Markdown note that you can scroll, screenshot or export as PDF.
 
+**Works 100 % offline.** No AI, no account, no tracking, no other plugins required. Free and open source.
 
+[Designs](#designs) · [What you get](#what-you-get) · [Share cards](#share-cards) · [Install](#installation) · [Privacy](#privacy) · [Support](#support)
 
-**Your year in notes, wrapped.** Vault Wrapped turns your Obsidian into a colourful year-in-review. Share it as a PDF or screenshot.
+## At a glance
 
-Works **100 % offline**. No AI, no account, no tracking, no other plugins required.
+| Feature | What it does |
+|---|---|
+| 📊 **Exact stats** | Notes, words, links, tags, streaks and busiest days, counted from your files |
+| 🔗 **Links to your notes** | Every note named in the recap is clickable |
+| 📈 **Several years** | Compares with up to 10 earlier years |
+| 🃏 **Note-taker card** | Five types, each a collectible card |
+| 💡 **Takeaways** | What to do next, and next year a check whether you did |
+| 🎨 **Four designs** | Soft Pastel, Red horse, Developer, Writing |
+| 🖼️ **Share card** | A PNG in 9:16, 4:5 or 1:1, without note names |
+| 🙏 **Gratitude page** | Optional closing page with your people and your thank-yous |
+| 👩‍💻 **Code year** | Optional: languages, stack and one of 12 code roles |
 
-Most year-in-review tools for Obsidian are dashboards. Vault wrapped creates a scrollable recap with clickable links instead. If you want to share your year, you can opt in to a share card in story or square format with a palette you choose (does not contain note titles). And because iCloud and sync tools can scramble file dates, Vault Wrapped hides numbers it can't trust instead of showing you something misleading.
+## Designs
 
-**Dark mode available**
+Pick a design when you create a recap, or set a default in the settings. All screenshots use an invented demo vault.
 
-<img width="1536" height="996" alt="Bildschirmfoto 2026-12-12 um 01 42 13" src="https://github.com/user-attachments/assets/6304006e-72cf-4564-88f0-4e9b4093d2f4" />
+**Soft Pastel**, the original, follows your light or dark theme. Links and tags use your Obsidian accent colour.
 
+<p align="center"><img src="https://raw.githubusercontent.com/jolizeh/vault-wrapped/HEAD/docs/images/design-pastel.png" alt="Soft Pastel recap in light and dark mode" width="100%"></p>
 
----
+**Red horse** (2026 is a Year of the Horse) · **Developer** (always dark, switches the code year on) · **Writing** (paper, ink and real old stamps)
 
-## Table of contents
+<p align="center"><img src="https://raw.githubusercontent.com/jolizeh/vault-wrapped/HEAD/docs/images/design-themes.png" alt="Recaps in the Red horse, Developer and Writing designs" width="100%"></p>
 
-- [Why Vault Wrapped](#why-vault-wrapped)
-- [What you get](#what-you-get)
-- [Takeaways: what to do next](#takeaways-what-to-do-next)
-- [Share card (optional)](#share-card-optional)
-- Developer mode (optional)
-- [How to use](#how-to-use)
-- [Daily notes or not? Both work](#daily-notes-or-not-both-work)
-- [Keep your graph clean](#keep-your-graph-clean)
-- [Settings](#settings)
-- [How things are counted](#how-things-are-counted)
-- [Privacy](#privacy)
-- [FAQ](#faq)
-- [Installation](#installation)
-- [Support](#support)
-
----
+Create the recap again to change the design of an existing note; your answers on the gratitude page stay.
 
 ## What you get
 
-A new note, `Wrapped/Wrapped 2026.md`, made of pastel colored cards:
+A new note, `Wrapped/Wrapped 2026.md`, made of cards:
 
 | Card | What it shows |
 |---|---|
-| 🎉 **Your year** | New notes, words written, active days |
-| 🔢 **Big numbers** | Notes · words · links · tags |
-| ✍️ **What you wrote** | Average note length, your longest note, first and last note of the year, older notes you revisited |
-| 🕸️ **Your knowledge graph** | Links created, your most-linked note, your biggest hub, orphan notes |
-| 🏷️ **Your topics** | Top tags, brand-new tags, busiest folders |
-| 📅 **Your rhythm** | Strongest month (with bar chart), favourite weekday, favourite time of day, longest streak, most productive day |
-| 🗂️ **Your year in notes** | Four index cards: the first page, the big day (with one of its notes), on a roll (longest streak and the note it started with), the quiet stretch (longest break) |
-| 📓 **Your daily notes** | Count, share and longest journaling streak (only if you use daily notes) |
-| 🃏 **Your note-taker card** | A collectible card with four stats (Connection, Depth, Range, Rhythm). Your type is the bar that stands out: Networker, Deep Diver, Curator, Journaler or All-Rounder |
-| 💡 **Takeaways** | Unfinished thoughts, forgotten treasures, topics without a home, abandoned tags, your writing slot |
-| 📈 **Compared to last year** | Notes, words, links and tags vs. the year before, as paired bars |
+| **Your year** | New notes, words written, active days |
+| **Big numbers** | Notes, words, links, tags |
+| **What you wrote** | Average and longest note, first and last note, older notes you revisited |
+| **Your knowledge graph** | Links created, most-linked note, biggest hub, orphans |
+| **Your topics** | Top tags, new tags, busiest folders |
+| **Your rhythm** | Strongest month, favourite weekday and time, longest streak |
+| **Your year in notes** | Four index cards: first page, big day, on a roll, quiet stretch |
+| **Your daily notes** | Count, share and longest streak (only if you use daily notes) |
+| **Your note-taker card** | Connection, Depth, Range, Rhythm and your type |
+| **Compared to earlier years** | Notes, words, links and tags as bars |
+| **Takeaways** | See below |
 
-<img width="1536" height="586" alt="recap-02-what-you-wrote" src="https://github.com/user-attachments/assets/fec9be55-7111-435c-8303-4fcde32df91e" />
+<p align="center"><img src="https://raw.githubusercontent.com/jolizeh/vault-wrapped/HEAD/docs/images/compare-moments.png" alt="Comparison over several years and the four index cards" width="100%"></p>
 
-<img width="1536" height="634" alt="recap-03-knowledge-graph" src="https://github.com/user-attachments/assets/ecc63a1b-1234-4e11-af54-ba74ac07c5f1" />
+## Note-taker types
 
+Your type is the stat that stands out: **Networker**, **Deep Diver**, **Curator**, **Journaler** or **All-Rounder**.
 
-Every note name in the text is a clickable link, so you can jump straight from your recap to the note it talks about.
+<p align="center"><img src="https://raw.githubusercontent.com/jolizeh/vault-wrapped/HEAD/docs/images/types-pastel.png" alt="The five note-taker cards in Soft Pastel" width="100%"></p>
 
-## Why Vault Wrapped
+In the Red horse design they become zodiac animals: Tiger, Dragon, Snake, Ox and Horse.
 
-- **It stays yours.** The recap is a plain Markdown note in your vault, still readable if you uninstall the plugin. No dashboard. No unusable png.
-- **Back to your notes.** Your first page, biggest day or longest streak all link to actual notes, so the recap leads you back into your own writing.
-- **Only the folders you pick.** Build your recap from selected folders instead of the whole vault. You can exclude attachments or templates.
-- **No misleading numbers.** If sync or iCloud scrambles file dates, Vault Wrapped hides the numbers it can't trust instead of showing you something wrong.
-
-<img width="1536" height="870" alt="recap-04-topics" src="https://github.com/user-attachments/assets/81a2149d-ac5e-4c10-aad9-724391695c8d" />
-
-<img width="1536" height="724" alt="recap-06-year-in-notes" src="https://github.com/user-attachments/assets/3ac28c58-0d10-4742-81ea-88437dcd4132" />
-
+<p align="center"><img src="https://raw.githubusercontent.com/jolizeh/vault-wrapped/HEAD/docs/images/types-horse.png" alt="The five note-taker cards as zodiac animals" width="100%"></p>
 
 ## Takeaways: what to do next
 
@@ -87,10 +78,61 @@ A report is only as good as the conclusions you draw from it. So every recap inc
 | **Abandoned tags** | Tags to keep, merge or let go | Tags used only once, plus look-alike spellings (`#book` / `#books`, one letter off) |
 | **Your writing slot** | When you write most | Most common weekday plus the busiest 3-hour window. Needs real times |
 
-<img width="1536" height="1460" alt="recap-09-takeaways" src="https://github.com/user-attachments/assets/b97a628b-926a-4fac-bcb2-d9324c8cf5c0" />
-
-
 **Did you make it?** Your takeaways are saved. Next year's recap starts the takeaways with a check of last year's goals: reached or not yet.
+
+<p align="center"><img src="https://raw.githubusercontent.com/jolizeh/vault-wrapped/HEAD/docs/images/takeaways-rhythm.png" alt="Takeaways card and rhythm card" width="100%"></p>
+
+## Share cards
+
+Tick **“Create a share card image”** when creating a recap, then pick a format and a palette.
+
+<p align="center"><img src="https://raw.githubusercontent.com/jolizeh/vault-wrapped/HEAD/docs/images/share-cards.png" alt="Share cards in the four designs, 9:16" width="100%"></p>
+
+| Format | Best for |
+|---|---|
+| 9:16 | Stories (Instagram, WhatsApp) |
+| 4:5 | Feed posts |
+| 1:1 | Square posts, chats |
+
+Palettes: Soft Pastel, Midnight, Peach, Sage, Red horse, Developer, Writing.
+
+<p align="center"><img src="https://raw.githubusercontent.com/jolizeh/vault-wrapped/HEAD/docs/images/share-formats.png" alt="A 4:5 card in Midnight and a 1:1 card in Sage" width="70%"></p>
+
+The PNG is saved in your `Wrapped` folder and shown in the recap. It has your numbers, your top 3 tags (9:16) and a heat map of your year. If your file dates look unreliable (e.g. after syncing), it shows your note lengths instead. No note names.
+
+## Gratitude & outlook (optional)
+
+Turn on **“Gratitude”** when creating a recap and it ends on a more personal page. It is free, like everything else in the plugin.
+
+| Part | What you see | What it needs |
+|---|---|---|
+| **People of your year** | Up to five people, ranked by how many of this year's notes link to them, plus a short thank-you message you could send | Notes about people that you link to, e.g. `[[Anna]]` |
+| **What you gave thanks for** | Up to three quotes, spread over the year, each with a link to its day | Daily notes with words like *thank you*, *grateful*, *danke* or *dankbar*, or answers below a prompt such as `## What am I grateful for?` |
+| **Three questions** | *What are you grateful for? Who would you like to thank? What do you expect from next year?* | Nothing. They wait as empty fields at the end of the note |
+| **Relive or restart?** | Would you live this year again, or rather start over? | Tick one of the two boxes, or leave it open |
+
+**Which notes count as people?** By default: a tag like `#person`, a folder like `People` or `Contacts`, `type: person` in the frontmatter, or a name like `@Anna`. If you organise people differently, enter your own folders or tags under **Settings → People notes**.
+
+**Your answers** go straight into the note: switch to editing view (Ctrl/Cmd+E) and write below the questions. When you run the recap again, everything from the heading “Your answers” down stays exactly as you left it. The page is never part of the share card. If you export the recap as PDF, it is included, so check names and quotes before you share it.
+
+<p align="center"><img src="https://raw.githubusercontent.com/jolizeh/vault-wrapped/HEAD/docs/images/gratitude.png" alt="Gratitude page with people of the year and thank-you quotes" width="65%"></p>
+
+## Developer mode (optional)
+
+Adds a code year: code blocks, languages, your stack, your longest snippet, code takeaways and a second card with your **code role**. Every code block gets a field, first by typical content (`import pandas`, `kubectl`, `expect(…)`), otherwise by its language. From 5 matched blocks you get one of 12 roles:
+
+| Role | When |
+|---|---|
+| 🔐 Security · ✅ QA / Test · 📐 Software Architect | at least 25% of your blocks |
+| 🥞 Full-Stack | frontend and backend at least 25% each |
+| 🎨 Frontend · 🧱 Backend · 📱 Mobile · ♾️ DevOps / SRE · 🛢️ Data Engineer · 🧪 Data Scientist / ML · 🔌 Systems / Embedded | at least 40% |
+| 🧭 T-Shaped Generalist | none of the above |
+
+Block length and the text around your code decide your style: Docs as Code, Monolith, One-Liner or Snippet Library. The full rules are in the recap under “How this was counted”.
+
+<p align="center"><img src="https://raw.githubusercontent.com/jolizeh/vault-wrapped/HEAD/docs/images/code-year.png" alt="The code year card in the Developer design" width="65%"></p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/jolizeh/vault-wrapped/HEAD/docs/images/code-roles.png" alt="Three code role cards: Frontend, Data Scientist, DevOps" width="85%"></p>
 
 ## How to use
 
@@ -99,7 +141,35 @@ A report is only as good as the conclusions you draw from it. So every recap inc
 3. Optional: tick the **folders** you want to include. Nothing ticked = whole vault.
 4. Click **Create recap**. Your recap opens in reading view.
 
-Run it again any time; the note for that year (and folder selection) is updated.
+Run it again any time; the note for that year (and folder selection) is updated. To share it as a PDF, run **“Export year in review as PDF”** (desktop only; on mobile, take screenshots).
+
+## Installation
+
+**From Community Plugins:** Settings → Community plugins → Browse → search “Vault Wrapped” → Install → Enable.
+
+**Manually:** download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/jolizeh/vault-wrapped/releases/latest) into `<your vault>/.obsidian/plugins/year-wrapped/`, then enable the plugin in Settings → Community plugins.
+
+## Settings
+
+| Setting | What it does | Default |
+|---|---|---|
+| Language | English or Deutsch | English |
+| Date source | Automatic, frontmatter field, date in file name, creation date, modification date | Automatic |
+| Frontmatter fields | Which fields hold a date (first filled one wins) | `created, date, erstellt` |
+| Daily notes | Detect automatically / I use daily notes / I don't | Automatic |
+| Daily notes folder | Optional, helps detection | – |
+| Default folders for the recap | Folders pre-selected when creating | whole vault |
+| Always exclude | Folders never counted (templates, archive…) | – |
+| Output folder | Where recaps are saved | `Wrapped` |
+| Compare with previous year | Adds the comparison card | on |
+| Years in the comparison | How many earlier years it shows (1, 2, 3, 5 or 10) | up to 5 |
+| Show recap in graph view | Normal links (on) or graph-neutral links (off) | off |
+| Gratitude | Adds the closing page | off |
+| People notes | Folders or `#tags` that hold your people notes | detected automatically |
+| Design | Soft Pastel, Red horse, Developer or Writing | Soft Pastel |
+| Recap colour mode | Automatic, always light or always dark | Automatic |
+| Open after creating | Opens the recap right away | on |
+| Developer mode | Adds the code year | off |
 
 ## Daily notes or not? Both work
 
@@ -115,51 +185,6 @@ Vault Wrapped figures out **which date a note belongs to**:
 Daily notes are detected automatically (10 or more notes named like a date). Then you get an extra journaling card, and daily notes are not counted as “orphans”. You can also switch this on or off yourself.
 
 > **Tip:** Syncing or moving a vault can reset file creation dates. If many notes share the same creation day, the recap shows a gentle warning and how to fix it.
-
-<img width="1536" height="1262" alt="recap-05-rhythm" src="https://github.com/user-attachments/assets/4f44fc2e-fde5-4de8-9004-e2d0121f9886" />
-
-
-## Settings
-
-| Setting | What it does | Default |
-|---|---|---|
-| Language | Language of the recap (English / Deutsch) | English |
-| Date source | Automatic, frontmatter field, date in file name, file creation date, file modification date | Automatic |
-| Frontmatter fields | Which fields hold a date (first filled one wins) | `created, date, erstellt` |
-| Daily notes | Detect automatically / I use daily notes / I don't | Automatic |
-| Daily notes folder | Optional, helps detection | – |
-| Default folders | Folders pre-selected when creating a recap | whole vault |
-| Always exclude | Folders never counted (templates, archive…) | – |
-| Output folder | Where recaps are saved | `Wrapped` |
-| Compare with previous year | Adds the year-over-year card | on |
-| Open after creating | Opens the recap right away | on |
-| Show recap in graph view | Normal links (on) or graph-neutral links (off) | off |
-| Share card | Create a share image, with format and palette | off |
-| Color scheme | Iterate between light and dark mode | System settings |
-
-## Share card (optional)
-
-Tick **“Create a share card image”** when creating a recap and pick a format and colour palette:
-
-| Format | Best for |
-|---|---|
-| 9:16 | Stories (Instagram, WhatsApp) |
-| 4:5 | Feed posts |
-| 1:1 | Square posts, chats |
-
-####
-
-<img width="360" height="640" alt="scorecard-midnight-9x16" src="https://github.com/user-attachments/assets/200604db-ef23-4614-8dd9-4113f06601c7" />
-
-#####
-
-<img width="400" height="500" alt="scorecard-sage-4x5-note-lengths" src="https://github.com/user-attachments/assets/8ca1c8d4-e669-4fec-b390-4374771bf994" />
-
-####
-
-<img width="400" height="400" alt="scorecard-pastel-1x1" src="https://github.com/user-attachments/assets/072e852a-8669-46bc-930d-d56fda69d606" />
-
-Palettes: Soft Pastel, Midnight, Peach, Sage. The PNG is saved in your `Wrapped` folder and shown in the recap. It shows your numbers, your top 3 tags (9:16) and a **heat map of your year**, one square per day. If your file dates look unreliable (e.g. after syncing), it shows your note lengths instead. No note names.
 
 ## Keep your graph clean
 
@@ -177,11 +202,16 @@ Turn the setting on if you *want* the recap connected in your graph.
 - **New tags:** tags used this year that never appeared in earlier notes.
 - **Orphans:** notes with no links in or out (daily notes excluded).
 - **Time of day:** only shown when real times are known (not for dates taken from file names).
+- **People:** each note of the year that links to a person counts once, no matter how many links it has.
 - The recap folder itself is never counted.
 
 ## Privacy
 
-Everything happens locally on your device. Vault Wrapped makes **no network requests** and collects **no data**. Before you share a PDF, check that you're happy with the note names it shows.
+Everything happens on your device. Vault Wrapped makes **no network requests** and collects **no data**.
+
+**Why it reads all your notes:** to count words, links, tags and dates, the plugin lists the files of your vault and reads the Markdown notes in the folders you selected. That is why the Obsidian review shows “vault enumeration”. It only writes its own recap and share image into your output folder, and it saves its settings and your yearly goals in the plugin's `data.json`. It does not access anything outside your vault.
+
+Before you share a PDF, check that you're happy with the note names it shows, and with the names and quotes on the gratitude page if you turned it on.
 
 ## FAQ
 
@@ -191,21 +221,16 @@ Everything happens locally on your device. Vault Wrapped makes **no network requ
 
 **Can I make a recap for just one project?** Yes, tick only that folder when creating the recap.
 
-**Can I edit the recap?** Yes, it's a normal note. Re-running the recap for the same year overwrites it, so rename the note if you want to keep your edits.
+**Can I edit the recap?** Yes, it's a normal note. Re-running the recap for the same year overwrites it, so rename the note if you want to keep your edits. Only the part below “Your answers” is kept.
 
 **My numbers look off.** Check the date source in the settings and look at the “How this was counted” box at the bottom of your recap.
 
-## Installation
-
-**From Community Plugins:** Settings → Community plugins → Browse → search “Vault Wrapped” → Install → Enable.
-
-**Manually:** copy `main.js`, `manifest.json` and `styles.css` into `<your vault>/.obsidian/plugins/year-wrapped/`, then enable the plugin in Settings → Community plugins.
-
 ## Support
 
-Vault Wrapped is free and open source. If you liked your Obsidian wrapped, you can [buy me a coffee on Ko-fi ☕](https://ko-fi.com/joliz).
-I will also write about Obsidian on [Substack](https://substack.com/@jolizeh).
+Vault Wrapped is free. If you enjoyed your recap, you can [buy me a coffee on Ko-fi ☕](https://ko-fi.com/jolizeh). I also write on [Substack](https://substack.com/@jolizeh).
 
----
+I would love to see your wrap! Share it in [Discussions](https://github.com/jolizeh/vault-wrapped/discussions) or [open an issue](https://github.com/jolizeh/vault-wrapped/issues) for bugs and ideas. 💕
 
-I would love to see your wrap up! Share it in Discussions or open an issue for bugs and ideas. 💕
+## Credits and licence
+
+MIT, see [LICENSE](LICENSE). The pictures and fonts in the designs are CC0 (Smithsonian Open Access) or SIL Open Font License: see [THIRD-PARTY.md](THIRD-PARTY.md).

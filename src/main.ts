@@ -1,18 +1,27 @@
-import { App, getAllTags, Modal, Notice, Plugin, PluginSettingTab, Setting, SettingDefinitionItem, TFile, TFolder, normalizePath, requireApiVersion } from "obsidian";
+import { MarkdownView, App, getAllTags, DropdownComponent, Modal, Notice, Plugin, PluginSettingTab, Setting, SettingDefinitionItem, TFile, TFolder, ToggleComponent, normalizePath, requireApiVersion } from "obsidian";
 import { looksLikeDailyName, RawFile, resolveDate } from "./dates";
 import { STRINGS, Strings } from "./i18n";
 import { renderRecap } from "./render";
-import { computeYear } from "./stats";
+import { computeYear, countOtherFiles } from "./stats";
 import { buildGoals, checkGoals } from "./goals";
 import { fmtMetricFactory } from "./render";
 import { drawShareCard, ShareData, SIZES } from "./share";
+import { drawThemedCard } from "./sharethemes";
+import { isThemed, loadThemeArt } from "./themeart";
 import { countWords } from "./words";
-import { DEFAULT_SETTINGS, NoteRecord, WrappedSettings } from "./types";
+import { analyzeCode, computeCode } from "./code";
+import { computeGratitude, findGratitude, isPersonNote, keepAnswers } from "./gratitude";
+import { DEFAULT_SETTINGS, NoteRecord, RecapStyle, WrappedSettings, YearStats } from "./types";
+
+/** Without developer mode, a recap with at least this many code blocks gets a hint to turn it on. */
+const CODE_HINT_BLOCKS = 20;
 
 const inFolder = (path: string, folder: string) => {
 	const f = folder.replace(/^\/+|\/+$/g, "");
 	return f === "" || path === f || path.startsWith(f + "/");
 };
+
+const styleNames = (t: Strings): Record<RecapStyle, string> => ({ pastel: t.ui.stPastel, horse: t.ui.stHorse, developer: t.ui.stDeveloper, writing: t.ui.stWriting });
 
 const lines = (s: string) =>
 	s
@@ -41,6 +50,12 @@ export default class WrappedPlugin extends Plugin {
 		this.applyTheme();
 	}
 
+	/** In November and December the current year, otherwise last year. */
+	defaultYear(): number {
+		const now = new Date();
+		return now.getMonth() >= 10 ? now.getFullYear() : now.getFullYear() - 1;
+	}
+
 	onunload() {
 		document.body.classList.remove("ow-force-light", "ow-force-dark");
 	}
@@ -61,14 +76,38 @@ export default class WrappedPlugin extends Plugin {
 
 	/** Files in scope: chosen folders minus excluded folders minus the output folder. */
 	scopedFiles(folders: string[]): TFile[] {
+		return this.inScope(this.app.vault.getMarkdownFiles(), folders);
+	}
+
+	/** Non-Markdown files (images, PDFs, canvas, …) in the same scope as the notes. */
+	scopedOtherFiles(folders: string[]): TFile[] {
+		return this.inScope(
+			this.app.vault.getFiles().filter((f) => f.extension.toLowerCase() !== "md"),
+			folders,
+		);
+	}
+
+	inScope(files: TFile[], folders: string[]): TFile[] {
 		const exclude = [...this.settings.excludeFolders, this.settings.outputFolder].filter(Boolean);
-		return this.app.vault.getMarkdownFiles().filter((f) => {
+		return files.filter((f) => {
 			if (folders.length && !folders.some((x) => inFolder(f.path, x))) return false;
 			return !exclude.some((x) => inFolder(f.path, x));
 		});
 	}
 
-	async buildRecords(files: TFile[]): Promise<NoteRecord[]> {
+	/** Paths of all person notes. Looks at the whole vault, because people notes often live outside the chosen folders. */
+	personNotes(): Set<string> {
+		const out = new Set<string>();
+		for (const f of this.scopedFiles([])) {
+			if (looksLikeDailyName(f.basename)) continue;
+			const cache = this.app.metadataCache.getFileCache(f);
+			const tags = (cache ? (getAllTags(cache) ?? []) : []).map((t) => t.replace(/^#/, "").toLowerCase());
+			if (isPersonNote({ path: f.path, basename: f.basename, tags, frontmatter: cache?.frontmatter }, this.settings.peopleSource)) out.add(f.path);
+		}
+		return out;
+	}
+
+	async buildRecords(files: TFile[], gratitude = false): Promise<NoteRecord[]> {
 		const s = this.settings;
 		const keys = s.frontmatterKeys
 			.split(",")
@@ -103,6 +142,8 @@ export default class WrappedPlugin extends Plugin {
 				tags: [...tags],
 				outLinks: out,
 				isDaily,
+				code: analyzeCode(text),
+				thanks: gratitude && isDaily ? findGratitude(text) : undefined,
 			});
 		}
 		return records;
@@ -113,13 +154,23 @@ export default class WrappedPlugin extends Plugin {
 		folders: string[],
 		compare: boolean,
 		share: { on: boolean; ratio: WrappedSettings["shareRatio"]; palette: WrappedSettings["sharePalette"] } | null = null,
+		/** Developer mode: add the code recap */
+		code = false,
+		/** Closing page "Gratitude & outlook" */
+		gratitude = false,
+		style: RecapStyle = this.settings.recapStyle,
 	) {
 		const t = this.t;
 		const notice = new Notice(t.ui.counting, 0);
 		try {
-			const records = await this.buildRecords(this.scopedFiles(folders));
+			const records = await this.buildRecords(this.scopedFiles(folders), gratitude);
 			const stats = computeYear(records, year);
+			const otherFiles = countOtherFiles(this.scopedOtherFiles(folders).map((f) => ({ extension: f.extension, ctime: f.stat.ctime })), year);
 			const prev = compare ? computeYear(records, year - 1) : null;
+			const history = compare ? earlierYears(records, year, this.settings.compareYears) : [];
+			// Always counted (cheap): shown when developer mode is on, otherwise only a hint if there is a lot of code
+			const codeStats = computeCode(records, year);
+			const codePrev = code && compare ? computeCode(records, year - 1) : null;
 			// Goals: check last year's, save this year's (per folder selection)
 			const scope = folders.length ? [...folders].sort().join(",") : "*";
 			const lastGoals = this.settings.goals?.[`${year - 1}|${scope}`];
@@ -147,17 +198,28 @@ export default class WrappedPlugin extends Plugin {
 				shareImage,
 				showInGraph: this.settings.showInGraph,
 				vaultName: this.app.vault.getName(),
+				history,
+				otherFiles,
+				code: code ? { stats: codeStats, prev: codePrev } : null,
+				gratitude: gratitude ? computeGratitude(records, year, this.personNotes()) : null,
+				style,
+				codeHint: !code && codeStats.blocks >= CODE_HINT_BLOCKS ? codeStats.blocks : 0,
 			});
 			const path = normalizePath(`${folder}/Wrapped ${year}${suffix}.md`);
 			const existing = this.app.vault.getAbstractFileByPath(path);
 			let file: TFile;
 			if (existing instanceof TFile) {
-				await this.app.vault.modify(existing, md);
+				// Answers typed into the note survive when the recap is created again
+				await this.app.vault.process(existing, (old) => keepAnswers(old, md, year));
 				file = existing;
 			} else file = await this.app.vault.create(path, md);
 			notice.hide();
 			new Notice(t.ui.done);
 			if (this.settings.openAfterCreate) await this.app.workspace.getLeaf(false).openFile(file, { state: { mode: "preview" } });
+			// The share card keeps its file name, so an open recap would go on showing the previous picture
+			if (shareImage)
+				for (const leaf of this.app.workspace.getLeavesOfType("markdown"))
+					if (leaf.view instanceof MarkdownView && leaf.view.file?.path === file.path) leaf.view.previewMode.rerender(true);
 		} catch (e) {
 			notice.hide();
 			console.error("[Vault Wrapped]", e);
@@ -206,7 +268,8 @@ export default class WrappedPlugin extends Plugin {
 		canvas.height = h;
 		const ctx = canvas.getContext("2d");
 		if (!ctx) return null;
-		drawShareCard(ctx, data, ratio, palette);
+		if (isThemed(palette)) drawThemedCard(ctx, data, ratio, palette, await loadThemeArt(palette));
+		else drawShareCard(ctx, data, ratio, palette);
 		const blob: Blob | null = await new Promise((res) => canvas.toBlob(res, "image/png"));
 		if (!blob) return null;
 		const buf = await blob.arrayBuffer();
@@ -259,23 +322,30 @@ export default class WrappedPlugin extends Plugin {
 }
 
 class WrappedModal extends Modal {
-	year = new Date().getMonth() >= 10 ? new Date().getFullYear() : new Date().getFullYear() - 1;
+	year: number;
 	folders: Set<string>;
 	compare: boolean;
 	share: boolean;
 	ratio: WrappedSettings["shareRatio"];
 	palette: WrappedSettings["sharePalette"];
+	code: boolean;
+	gratitude: boolean;
+	style: RecapStyle;
 
 	constructor(
 		app: App,
 		private plugin: WrappedPlugin,
 	) {
 		super(app);
+		this.year = plugin.defaultYear();
 		this.folders = new Set(plugin.settings.includeFolders);
 		this.compare = plugin.settings.compareLastYear;
 		this.share = plugin.settings.shareCard;
 		this.ratio = plugin.settings.shareRatio;
 		this.palette = plugin.settings.sharePalette;
+		this.code = plugin.settings.devMode;
+		this.gratitude = plugin.settings.gratitude;
+		this.style = plugin.settings.recapStyle;
 	}
 
 	onOpen() {
@@ -290,6 +360,34 @@ class WrappedModal extends Modal {
 			d.setValue(String(this.year)).onChange((v) => (this.year = +v));
 		});
 		new Setting(contentEl).setName(t.ui.compare).addToggle((tg) => tg.setValue(this.compare).onChange((v) => (this.compare = v)));
+		let codeToggle: ToggleComponent | null = null;
+		let paletteDrop: DropdownComponent | null = null;
+		new Setting(contentEl)
+			.setName(t.ui.style)
+			.setDesc(t.ui.styleDesc)
+			.addDropdown((d) =>
+				d
+					.addOptions(styleNames(t))
+					.setValue(this.style)
+					.onChange((v) => {
+						this.style = v as RecapStyle;
+						// Matching share card; the code year belongs to the Developer design. Both can still be changed below.
+						this.palette = this.style;
+						paletteDrop?.setValue(this.palette);
+						if (this.style === "developer") {
+							this.code = true;
+							codeToggle?.setValue(true);
+						}
+					}),
+			);
+		new Setting(contentEl)
+			.setName(t.ui.codeToggle)
+			.setDesc(t.ui.codeToggleDesc)
+			.addToggle((tg) => (codeToggle = tg).setValue(this.code).onChange((v) => (this.code = v)));
+		new Setting(contentEl)
+			.setName(t.ui.thanksToggle)
+			.setDesc(t.ui.thanksToggleDesc)
+			.addToggle((tg) => tg.setValue(this.gratitude).onChange((v) => (this.gratitude = v)));
 		new Setting(contentEl)
 			.setName(t.ui.sGraph)
 			.setDesc(t.ui.sGraphDesc)
@@ -308,8 +406,8 @@ class WrappedModal extends Modal {
 				.onChange((v) => (this.ratio = v as WrappedSettings["shareRatio"])),
 		);
 		const palSet = new Setting(contentEl).setName(t.ui.palette).addDropdown((d) =>
-			d
-				.addOptions({ pastel: t.ui.palPastel, midnight: t.ui.palMidnight, peach: t.ui.palPeach, sage: t.ui.palSage })
+			(paletteDrop = d)
+				.addOptions({ pastel: t.ui.palPastel, midnight: t.ui.palMidnight, peach: t.ui.palPeach, sage: t.ui.palSage, horse: t.ui.palHorse, developer: t.ui.palDeveloper, writing: t.ui.palWriting })
 				.setValue(this.palette)
 				.onChange((v) => (this.palette = v as WrappedSettings["sharePalette"])),
 		);
@@ -347,9 +445,9 @@ class WrappedModal extends Modal {
 				.setCta()
 				.onClick(async () => {
 					this.close();
-					Object.assign(this.plugin.settings, { shareCard: this.share, shareRatio: this.ratio, sharePalette: this.palette });
+					Object.assign(this.plugin.settings, { shareCard: this.share, shareRatio: this.ratio, sharePalette: this.palette, devMode: this.code, gratitude: this.gratitude, recapStyle: this.style });
 					await this.plugin.saveSettings();
-					await this.plugin.createRecap(this.year, [...this.folders], this.compare, { on: this.share, ratio: this.ratio, palette: this.palette });
+					await this.plugin.createRecap(this.year, [...this.folders], this.compare, { on: this.share, ratio: this.ratio, palette: this.palette }, this.code, this.gratitude, this.style);
 				}),
 		);
 	}
@@ -464,10 +562,61 @@ class WrappedSettingTab extends PluginSettingTab {
 				},
 			},
 			{
+				name: u.sCompareYears,
+				desc: u.sCompareYearsDesc,
+				render: (row: Setting) => {
+					const opts: Record<string, string> = { "1": u.cyOne };
+					for (const n of [2, 3, 5, 10]) opts[String(n)] = u.cyN.replace("{n}", String(n));
+					row.addDropdown((d) =>
+						d
+							.addOptions(opts)
+							.setValue(String(s.compareYears ?? 5))
+							.onChange(async (v) => ((s.compareYears = Number(v)), await save())),
+					);
+				},
+			},
+			{
 				name: u.sGraph,
 				desc: u.sGraphDesc,
 				render: (row: Setting) => {
 					row.addToggle((x) => x.setValue(s.showInGraph).onChange(async (v) => ((s.showInGraph = v), await save())));
+				},
+			},
+			{
+				name: u.thanksToggle,
+				desc: u.thanksToggleDesc,
+				render: (row: Setting) => {
+					row.addToggle((x) => x.setValue(s.gratitude).onChange(async (v) => ((s.gratitude = v), await save())));
+				},
+			},
+			{
+				name: u.sPeople,
+				desc: u.sPeopleDesc,
+				render: (row: Setting) => {
+					row.addText((x) =>
+						x
+							.setPlaceholder(u.sPeoplePlaceholder)
+							.setValue(s.peopleSource)
+							.onChange(async (v) => ((s.peopleSource = v.trim()), await save())),
+					);
+				},
+			},
+			{
+				name: u.style,
+				desc: u.styleDesc,
+				render: (row: Setting) => {
+					row.addDropdown((d) =>
+						d
+							.addOptions(styleNames(p.t))
+							.setValue(s.recapStyle)
+							.onChange(async (v) => {
+								s.recapStyle = v as RecapStyle;
+								s.sharePalette = s.recapStyle;
+								if (s.recapStyle === "developer") s.devMode = true;
+								await save();
+								this.refresh();
+							}),
+					);
 				},
 			},
 			{
@@ -496,7 +645,19 @@ class WrappedSettingTab extends PluginSettingTab {
 				name: u.sSupport,
 				desc: u.sSupportDesc,
 				render: (row: Setting) => {
-					row.addButton((b) => b.setButtonText(u.sSupportBtn).onClick(() => window.open("https://ko-fi.com/joliz")));
+					row.addButton((b) => b.setButtonText(u.sSupportBtn).onClick(() => window.open("https://ko-fi.com/jolizeh")));
+				},
+			},
+			{
+				name: u.devMode,
+				desc: u.devModeDesc,
+				render: (row: Setting) => {
+					row.addToggle((x) =>
+						x.setValue(s.devMode).onChange(async (v) => {
+							s.devMode = v;
+							await save();
+						}),
+					);
 				},
 			},
 		];
@@ -527,4 +688,18 @@ class WrappedSettingTab extends PluginSettingTab {
 	display() {
 		this.renderLegacy();
 	}
+}
+
+/**
+ * Earlier years for the multi-year comparison (0.1.5): up to `count` years before `year`,
+ * oldest first, only years that have notes. Gaps (years without notes) are skipped.
+ */
+function earlierYears(records: NoteRecord[], year: number, count: number): YearStats[] {
+	const n = Math.max(1, Math.min(10, Math.round(count || 1)));
+	const out: YearStats[] = [];
+	for (let y = year - n; y < year; y++) {
+		if (!records.some((r) => r.date.getFullYear() === y)) continue;
+		out.push(computeYear(records, y));
+	}
+	return out;
 }

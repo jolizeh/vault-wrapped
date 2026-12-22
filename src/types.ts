@@ -1,4 +1,6 @@
 export type DateSource = "auto" | "frontmatter" | "filename" | "created" | "modified";
+/** pastel = the original look; horse = Chinese zodiac; developer = terminal; writing = letters and stamps */
+export type RecapStyle = "pastel" | "horse" | "developer" | "writing";
 export type DailyMode = "auto" | "on" | "off";
 export type Lang = "de" | "en";
 
@@ -12,15 +14,25 @@ export interface WrappedSettings {
 	excludeFolders: string[];
 	outputFolder: string;
 	compareLastYear: boolean;
+	/** how many earlier years the comparison may show (years without notes are skipped) */
+	compareYears: number;
 	openAfterCreate: boolean;
 	shareCard: boolean;
 	showInGraph: boolean;
 	shareRatio: "9:16" | "4:5" | "1:1";
-	sharePalette: "pastel" | "midnight" | "peach" | "sage";
+	sharePalette: import("./share").SharePalette;
 	/** recap colours in Obsidian: follow the app theme, or force light/dark */
 	recapTheme: "auto" | "light" | "dark";
+	/** look of the recap, written into the note as a CSS class (see themes.ts) */
+	recapStyle: RecapStyle;
+	/** closing page "Gratitude & outlook" (remembered from the create dialog) */
+	gratitude: boolean;
+	/** person notes: folders and #tags, comma separated; empty = detect automatically */
+	peopleSource: string;
 	/** saved takeaway goals, key = `${year}|${scope}` (see goals.ts) */
 	goals: Record<string, import("./goals").Goals>;
+	/** Developer mode: adds a code recap (code blocks, languages, code type, code takeaways) for people who write code in their notes */
+	devMode: boolean;
 }
 
 export const DEFAULT_SETTINGS: WrappedSettings = {
@@ -33,13 +45,18 @@ export const DEFAULT_SETTINGS: WrappedSettings = {
 	excludeFolders: [],
 	outputFolder: "Wrapped",
 	compareLastYear: true,
+	compareYears: 5,
 	openAfterCreate: true,
 	shareCard: false,
 	showInGraph: false,
 	shareRatio: "9:16",
 	sharePalette: "pastel",
 	recapTheme: "auto",
+	recapStyle: "pastel",
+	gratitude: false,
+	peopleSource: "",
 	goals: {},
+	devMode: false,
 };
 
 /** Everything the stats engine needs to know about one note. Built from the vault, but plain data so it is testable. */
@@ -57,6 +74,85 @@ export interface NoteRecord {
 	tags: string[]; // lower-case, without '#'
 	outLinks: string[]; // resolved target paths
 	isDaily: boolean;
+	/** fenced code blocks and inline code in the note; null/missing = no code */
+	code?: CodeInfo | null;
+	/** daily notes only: sentences of gratitude (see gratitude.ts), filled when the closing page is on */
+	thanks?: string[];
+}
+
+/** Code found in one note (see code.ts). `langs` and `langLines` use normalised keys, "" = no language given. */
+export interface CodeInfo {
+	blocks: number;
+	lines: number;
+	langs: Record<string, number>;
+	langLines: Record<string, number>;
+	unlabeled: number;
+	inline: number;
+	/** lines of the longest block */
+	longest: number;
+	/** blocks per software role (see roles.ts); blocks without a clear role are missing */
+	roles: Partial<Record<RoleId, number>>;
+}
+
+export interface GratitudeQuote {
+	path: string;
+	text: string;
+}
+
+export interface GratitudeStats {
+	/** person notes by number of this year's notes linking to them */
+	people: Ranked[];
+	quotes: GratitudeQuote[];
+}
+
+/** Software roles a single code block can belong to. */
+export type RoleId = "frontend" | "backend" | "mobile" | "devops" | "data" | "ml" | "systems" | "security" | "qa" | "architect";
+/** The year's role: one of the above, a mix of front and back, or no clear focus. */
+export type CodeTypeId = RoleId | "fullstack" | "generalist";
+export type CodeStyleId = "docs" | "monolith" | "oneliner" | "snippets";
+
+/** Developer mode: code stats for one year. */
+export interface CodeStats {
+	year: number;
+	notes: number;
+	codeNotes: number;
+	blocks: number;
+	lines: number;
+	inline: number;
+	inlineNotes: number;
+	unlabeled: number;
+	/** languages by number of blocks (without unlabeled blocks) */
+	langs: Ranked[];
+	langLines: Record<string, number>;
+	/** share of the top language among blocks with a language */
+	topShare: number;
+	newLangs: string[];
+	longest: { path: string; lines: number; lang: string } | null;
+	/** code blocks per month */
+	months: number[];
+	avgLines: number;
+	/** prose words in code notes per code block */
+	wordsPerBlock: number;
+	bare: string[];
+	bareCount: number;
+	noOverview: { lang: string; notes: number } | null;
+	/** software roles by number of blocks, largest first */
+	roles: { key: RoleId; count: number }[];
+	/** null when fewer than ROLE_MIN_BLOCKS blocks have a role */
+	type: CodeTypeId | null;
+	style: CodeStyleId;
+}
+
+/**
+ * Non-Markdown files (images, PDFs, canvas, other attachments) added in the year, by creation date (ctime).
+ * Shown as one line in the recap; never part of the note stats.
+ */
+export interface OtherFiles {
+	total: number;
+	images: number;
+	pdfs: number;
+	canvas: number;
+	other: number;
 }
 
 export interface Ranked {

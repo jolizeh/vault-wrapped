@@ -2,9 +2,11 @@
  * Share card ("story image") drawn on a 2D canvas. Pure drawing code: works with the
  * browser canvas inside Obsidian and with a Node canvas in tests. See PROZESS-LOG D22.
  */
+import type { ThemedPalette } from "./themeart";
 
 export type ShareRatio = "9:16" | "4:5" | "1:1";
-export type SharePalette = "pastel" | "midnight" | "peach" | "sage";
+export type SharePalette = ColourPalette | ThemedPalette;
+export type ColourPalette = "pastel" | "midnight" | "peach" | "sage";
 
 export interface ShareData {
 	year: number;
@@ -46,7 +48,7 @@ interface Pal {
 	empty: string;
 }
 
-export const PALETTES: Record<SharePalette, Pal> = {
+export const PALETTES: Record<ColourPalette, Pal> = {
 	pastel: {
 		bg: "#FBF8F3", ink: "#2B2A33", muted: "#5E5B6B",
 		stripes: ["#F6D6C8", "#F3E7B8", "#CFE3D2", "#DCD3F0"],
@@ -79,7 +81,7 @@ const FONT = `Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, s
 
 type Ctx = CanvasRenderingContext2D;
 
-function rrect(ctx: Ctx, x: number, y: number, w: number, h: number, r: number) {
+export function rrect(ctx: Ctx, x: number, y: number, w: number, h: number, r: number) {
 	ctx.beginPath();
 	ctx.moveTo(x + r, y);
 	ctx.arcTo(x + w, y, x + w, y + h, r);
@@ -89,7 +91,7 @@ function rrect(ctx: Ctx, x: number, y: number, w: number, h: number, r: number) 
 	ctx.closePath();
 }
 
-function fitText(ctx: Ctx, text: string, maxW: number): string {
+export function fitText(ctx: Ctx, text: string, maxW: number): string {
 	if (ctx.measureText(text).width <= maxW) return text;
 	let t = text;
 	while (t.length > 1 && ctx.measureText(t + "…").width > maxW) t = t.slice(0, -1);
@@ -97,7 +99,7 @@ function fitText(ctx: Ctx, text: string, maxW: number): string {
 }
 
 /** Draws the card. Canvas must already be sized to SIZES[ratio]. */
-export function drawShareCard(ctx: Ctx, d: ShareData, ratio: ShareRatio, palette: SharePalette) {
+export function drawShareCard(ctx: Ctx, d: ShareData, ratio: ShareRatio, palette: ColourPalette) {
 	const p = PALETTES[palette];
 	const [W, H] = SIZES[ratio];
 	const pad = 72;
