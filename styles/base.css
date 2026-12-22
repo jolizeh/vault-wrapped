@@ -191,7 +191,7 @@
 /* Closing page: gratitude & outlook */
 .obsidian-wrapped .callout[data-callout="wrapped-thanks"] { background: var(--ow-fill-peach); border-color: transparent; }
 .obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-thanks"] ol { list-style: none; padding: 0; margin: 0.4em 0; padding-inline-start: 0; counter-reset: ow; }
-.obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-thanks"] ol > li { counter-increment: ow; display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.5em; margin: 0.35em 0; margin-inline-start: 0; }
+.obsidian-wrapped:not(#ow-none) .callout[data-callout="wrapped-thanks"] ol > li { counter-increment: ow; display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.5em; margin: 0.35em 0; margin-inline-start: 0; }
 .obsidian-wrapped .callout[data-callout="wrapped-thanks"] ol > li::marker { content: none; }
 .obsidian-wrapped .callout[data-callout="wrapped-thanks"] ol > li .list-bullet { display: none; }
 .obsidian-wrapped .callout[data-callout="wrapped-thanks"] ol > li::before {
@@ -209,7 +209,8 @@
 .obsidian-wrapped:not(#ow-none) { --checklist-done-decoration: none; --checklist-done-color: var(--text-normal); }
 /* Questions to fill in, at the end of the note. A question without an answer shows an empty line to write on. */
 .obsidian-wrapped .ow-fill-hint { font-size: 0.88em; color: var(--text-muted); }
-.obsidian-wrapped .el-h3:has(+ .el-h3) { padding-bottom: 2.4em; border-bottom: 1px dashed var(--ow-prev); }
+/* An h3 right after an h3 means the first question has no answer yet: draw its line above the second one. */
+.obsidian-wrapped .el-h3 + .el-h3::before { content: ""; display: block; height: 2.4em; border-bottom: 1px dashed var(--ow-prev); }
 
 /* Persona: collectible card (original design, D16) */
 .obsidian-wrapped .callout[data-callout="wrapped-card"] { background: transparent; border: none; padding: 0; margin: 1.6em 0; }

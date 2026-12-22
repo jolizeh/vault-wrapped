@@ -43,6 +43,8 @@ export default class WrappedPlugin extends Plugin {
 
 	async onload() {
 		await this.loadSettings();
+		// Marks the table row of the strongest month, so the designs can colour it without the CSS :has() selector
+		this.registerMarkdownPostProcessor((el) => el.querySelectorAll(".ow-max").forEach((max) => max.closest("tr")?.classList.add("ow-max-row")));
 		this.addRibbonIcon("gift", this.t.ui.ribbon, () => new WrappedModal(this.app, this).open());
 		this.addCommand({ id: "create-recap", name: this.t.ui.cmdCreate, callback: () => new WrappedModal(this.app, this).open() });
 		this.addCommand({ id: "export-recap-pdf", name: this.t.ui.cmdPdf, callback: () => this.exportPdf() });

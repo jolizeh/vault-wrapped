@@ -95,8 +95,8 @@
 & %orange td { padding: 5px 6px; font-weight: 600; color: var(--ow-ink); }
 & %orange td:nth-child(2) { font-family: "OW Block", monospace; font-weight: 400; font-size: 22px; line-height: 14px; letter-spacing: -0.02em; white-space: nowrap; overflow: visible; text-overflow: clip; color: #c8262c; border-bottom: 1px dashed #8a1c28; }
 & %orange td:nth-child(2)::after { content: ""; display: inline-block; width: 47px; height: 45px; margin: -22px 0 -10px -10px; background: var(--ow-i-pony) 0 / 47px 45px no-repeat; image-rendering: pixelated; vertical-align: middle; }
-& %orange tr:has(.ow-max) td { color: #ffc93f; }
-& %orange tr:has(.ow-max) td:nth-child(2) { color: #f2b233; }
+& %orange tr.ow-max-row td { color: #ffc93f; }
+& %orange tr.ow-max-row td:nth-child(2) { color: #f2b233; }
 
 /* Year in notes: four small cards with clouds */
 & %moments { padding: 0; background: transparent; }
